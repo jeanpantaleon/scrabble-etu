@@ -1,5 +1,6 @@
 #include "board.hpp"
 #include "sac_lettres.hpp"
+#include "gaddag.hpp"
 
 #include <iostream>
 #include <sstream>
@@ -35,6 +36,9 @@ int main() {
   s.shuffle();  
   std::cout << s << std::endl;
 
+  gaddag g = gaddag(noeud(false, lettre('a',1)));
+
+  g.inserer("caca");
   
   return 0 ;
 }

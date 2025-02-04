@@ -1,3 +1,6 @@
+#ifndef _LETTRE_HPP_
+#define _LETTRE_HPP_
+
 class lettre
 {
 private:
@@ -11,3 +14,5 @@ public:
     int prendrePoint();
     bool operator==(const lettre &l);
 };
+
+#endif
