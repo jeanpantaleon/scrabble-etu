@@ -14,6 +14,10 @@ set(test_sources
   src/lettre.hpp
   src/sac_lettres.cpp
   src/sac_lettres.hpp
+  src/gaddag.cpp
+  src/gaddag.hpp
+  src/noeud.cpp
+  src/noeud.hpp
 )
 
 # Applications
