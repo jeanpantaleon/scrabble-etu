@@ -39,6 +39,7 @@ int main() {
   gaddag g = gaddag(noeud(false, lettre('a',1)));
 
   g.inserer("caca");
+  g.inserer("cacb");
   
   return 0 ;
 }
