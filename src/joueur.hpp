@@ -1,3 +1,6 @@
+#ifndef _JOUEUR_HPP_
+#define _JOUEUR_HPP_
+
 #include <vector>
 
 #include "lettre.hpp"
@@ -17,3 +20,5 @@ public:
     void piocher(sac_lettres sac);
     
 };
+
+#endif

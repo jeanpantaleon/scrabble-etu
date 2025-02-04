@@ -1,3 +1,6 @@
+#ifndef _LETTRE_HPP_
+#define _LETTRE_HPP_
+
 class lettre
 {
 private:
@@ -12,3 +15,5 @@ public:
     bool operator==(const lettre &l);
     lettre& operator=(const lettre& l);
 };
+
+#endif
