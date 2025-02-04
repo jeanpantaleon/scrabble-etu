@@ -32,12 +32,9 @@ int main() {
 
   sac_lettres s = sac_lettres();
 
-  s.shuffle();
-  for (int i = 0; i < s.sac.size(); i++)
-  {
-    std::cout << s.sac[i].caractere << std::endl;
-  }
-  
+  s.shuffle();  
+  std::cout << s << std::endl;
 
+  
   return 0 ;
 }
