@@ -4,9 +4,9 @@
 
 class sac_lettres
 {
-private:
-    std::vector<lettre> sac;
-public:
-    sac_lettres();
-    void ajouter_lettre(lettre,int);
+    public:
+        std::vector<lettre> sac;
+        sac_lettres();
+        void ajouter_lettre(lettre,int);
+        ~sac_lettres();
 };

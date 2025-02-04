@@ -1,10 +1,10 @@
 class lettre
 {
 private:
-    char caractere;
-    int points;
 
 public:
+    char caractere;
+    int points;
     lettre(char c, int p);
     
 };

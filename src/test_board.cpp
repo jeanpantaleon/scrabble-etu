@@ -1,4 +1,5 @@
 #include "board.hpp"
+#include "sac_lettres.hpp"
 
 #include <iostream>
 #include <sstream>
@@ -28,6 +29,14 @@ int main() {
   b.load(ss) ;
 
   std::cout << b << std::endl ;
+
+  sac_lettres s = sac_lettres();
+
+  for (int i = 0; i < s.sac.size(); i++)
+  {
+    std::cout << s.sac[i].caractere << std::endl;
+  }
+  
 
   return 0 ;
 }
