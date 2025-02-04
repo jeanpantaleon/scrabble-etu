@@ -6,9 +6,14 @@
 class joueur
 {
 private:
+    int taille_chevalet;
 
 public:
-    std::vector<lettre> lettres;
-    joueur(sac_lettres);
+    std::vector<lettre> chevalet;
+
+    joueur();
+    joueur(int taille_chevalet);
     ~joueur();
+    void piocher(sac_lettres sac);
+    
 };

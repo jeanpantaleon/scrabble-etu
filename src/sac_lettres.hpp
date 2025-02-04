@@ -11,9 +11,11 @@ private:
     std::default_random_engine rng;
 public:
     std::vector<lettre> sac;
+    
     sac_lettres();
     void ajouter_lettre(lettre,int);
     void shuffle();
     ~sac_lettres();
-    friend std::ostream& operator<< (std::ostream& os, const sac_lettres& s);      
+    friend std::ostream& operator<< (std::ostream& os, const sac_lettres& s);    
+    lettre prendreLettre();  
 };

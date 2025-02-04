@@ -65,3 +65,10 @@ void sac_lettres::shuffle()
     std::cout << i << std::endl; */
     std::shuffle(sac.begin(), sac.end(), rng);
 }
+
+lettre sac_lettres::prendreLettre()
+{
+    lettre tmp = sac.back();
+    sac.pop_back();
+    return tmp;
+}
