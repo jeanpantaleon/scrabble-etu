@@ -1,6 +1,7 @@
 #include "./sac_lettres.hpp"
 
 #include <algorithm>
+#include <iostream>
 
 sac_lettres::sac_lettres()
 {
@@ -30,7 +31,8 @@ sac_lettres::sac_lettres()
     ajouter_lettre(lettre('x',10),1);
     ajouter_lettre(lettre('y',10),1);
     ajouter_lettre(lettre('z',10),1);
-    std::random_shuffle(sac.begin(), sac.end());
+
+    rng = std::default_random_engine(seed());
 }
 
 void sac_lettres::ajouter_lettre(lettre l, int exemplaires)
@@ -43,4 +45,12 @@ void sac_lettres::ajouter_lettre(lettre l, int exemplaires)
 
 sac_lettres::~sac_lettres()
 {
+}
+
+void sac_lettres::shuffle()
+{
+    /* std::uniform_int_distribution u(0,99);
+    unsigned i = u(rng);
+    std::cout << i << std::endl; */
+    std::shuffle(sac.begin(), sac.end(), rng);
 }
