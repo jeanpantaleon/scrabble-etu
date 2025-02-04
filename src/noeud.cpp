@@ -1,8 +1,8 @@
 #include "noeud.hpp"
 
-noeud::noeud(bool terminal = false, lettre l)
+noeud::noeud(bool terminal = false, lettre lettre)
 {
     nSuivant = nullptr;
-    val = lettre(l);
+    val = lettre;
     this->terminal = terminal;
 }
