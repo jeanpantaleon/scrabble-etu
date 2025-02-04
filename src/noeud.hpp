@@ -8,6 +8,7 @@ public:
     lettre val;
     bool terminal;
 
+    noeud();
     noeud(bool terminal, lettre l);
     ~noeud();
 };
