@@ -19,5 +19,11 @@ int lettre::prendrePoint()
 
 bool lettre::operator==(const lettre& l)
 {
-    
+    return this->caractere == l.caractere;
+}
+
+lettre& lettre::operator=(const lettre& l)
+{
+    this->caractere = l.caractere;
+    this->points = l.points;
 }

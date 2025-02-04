@@ -10,7 +10,7 @@ noeud::noeud()
 noeud::noeud(bool terminal = false, lettre l  = lettre('a', 1))
 {
     nSuivant = nullptr;
-    val = lettre(l);
+    val = l;
     this->terminal = terminal;
 }
 

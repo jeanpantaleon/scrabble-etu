@@ -1,3 +1,6 @@
+#ifndef _SAC_LETTRES_HPP_
+#define _SAC_LETTRES_HPP_
+
 #include "lettre.hpp"
 
 #include <vector>
@@ -19,3 +22,5 @@ public:
     friend std::ostream& operator<< (std::ostream& os, const sac_lettres& s);    
     lettre prendreLettre();  
 };
+
+#endif
