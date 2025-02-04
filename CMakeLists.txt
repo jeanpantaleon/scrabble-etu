@@ -10,6 +10,10 @@ set(test_sources
   src/bonus.cpp
   src/spot.hpp
   src/spot.cpp
+  src/lettre.cpp
+  src/lettre.hpp
+  src/sac_lettres.cpp
+  src/sac_lettres.hpp
 )
 
 # Applications

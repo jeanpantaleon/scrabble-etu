@@ -9,5 +9,4 @@ private:
 public:
     sac_lettres();
     void ajouter_lettre(lettre,int);
-    ~sac_lettres();
 };
