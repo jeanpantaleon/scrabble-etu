@@ -41,6 +41,17 @@ void sac_lettres::ajouter_lettre(lettre l, int exemplaires)
     }
 }
 
+std::ostream& operator<<(std::ostream& os, const sac_lettres& s)
+{
+    os << "[";
+    for (int i = 0; i < s.sac.size(); i++)
+    {
+        os << s.sac[i].caractere << ";";
+    }
+    os << "]";
+    return os;
+}
+
 sac_lettres::~sac_lettres()
 {
 }

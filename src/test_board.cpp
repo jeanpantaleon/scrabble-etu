@@ -32,11 +32,8 @@ int main() {
 
   sac_lettres s = sac_lettres();
 
-  for (int i = 0; i < s.sac.size(); i++)
-  {
-    std::cout << s.sac[i].caractere << std::endl;
-  }
-  
+  std::cout << s << std::endl;
 
+  
   return 0 ;
 }

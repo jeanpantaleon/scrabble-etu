@@ -1,6 +1,7 @@
 #include "lettre.hpp"
 
 #include <vector>
+#include <iostream>  
 
 class sac_lettres
 {
@@ -9,4 +10,5 @@ class sac_lettres
         sac_lettres();
         void ajouter_lettre(lettre,int);
         ~sac_lettres();
+        friend std::ostream& operator<< (std::ostream& os, const sac_lettres& s);
 };
