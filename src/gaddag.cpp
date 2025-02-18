@@ -1,6 +1,7 @@
 #include "gaddag.hpp"
 #include <iostream>
 #include <algorithm>
+#include <fstream>
 
 gaddag::gaddag()
 {
@@ -60,4 +61,21 @@ noeud * gaddag::recherche_char(char c, noeud * courant)
             return courant->nSuivant[i];
     }
     return nullptr;
+}
+
+int gaddag::chargerDict(std::string chemin) {
+    std::string line;
+
+    std::ifstream input_file(chemin);
+    if (!input_file.is_open()) {
+        std::cerr << "Could not open the file - '" << chemin << "'" << std::endl;
+        return -1;
+    }
+
+    while (getline(input_file, line)) {
+        this->inserer(line);
+    }
+
+    input_file.close();
+    return EXIT_SUCCESS;
 }

@@ -38,12 +38,12 @@ int main() {
 
   gaddag g = gaddag();
 
-  g.inserer("caca");
-  g.inserer("cacb");
-  std::cout << g.rechercher("caca") << std::endl;
-  std::cout << g.rechercher("caco") << std::endl;
-  std::cout << g.rechercher("cac") << std::endl;
-  std::cout << g.rechercher("cacb") << std::endl;
+  g.chargerDict("./data/dico.txt");
+  
+  std::cout << g.rechercher("ABRICOTIER") << std::endl;
+  std::cout << g.rechercher("ABRICOT") << std::endl;
+  std::cout << g.rechercher("BLOUBIBOULGA") << std::endl;
+  std::cout << g.rechercher("CACA") << std::endl;
   
   return 0 ;
 }
