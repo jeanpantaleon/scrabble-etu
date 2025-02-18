@@ -2,9 +2,9 @@
 #include <iostream>
 #include <algorithm>
 
-gaddag::gaddag(noeud racine)
+gaddag::gaddag(noeud * racine)
 {
-    this->racine = racine;
+    racine = racine;
 }
 
 gaddag::~gaddag()
@@ -23,20 +23,20 @@ void gaddag::inserer(std::string mot)
     noeud temp;
     int i = 0;
     bool term = false;
-    if(std::find(this->racine.nSuivant->begin(), this->racine.nSuivant->end(), mot[i]) != this->racine.nSuivant->end()) {
+    if(std::find(racine->nSuivant.begin(), racine->nSuivant.end(), mot[i]) != racine->nSuivant.end()) {
         i = 1;
 
-        if(std::find(this->racine.nSuivant->begin(), this->racine.nSuivant->end(), mot[i]) != this->racine.nSuivant->end()) {
+        if(std::find(racine->nSuivant.begin(), racine->nSuivant.end(), mot[i]) != racine->nSuivant.end()) {
             i = 2;          
 
         } else {
             if(i == mot.length()-1) term = true;
-            this->racine.nSuivant->push_back(noeud(term, lettre(mot[i], 1)));
+            racine->nSuivant.push_back(new noeud(term, lettre(mot[i], 1)));
         }
 
     } else {
         if(i == mot.length()-1) term = true;
-        this->racine.nSuivant->push_back(noeud(term, lettre(mot[i], 1)));
+        racine->nSuivant.push_back(new noeud(term, lettre(mot[i], 1)));
     }
 }
 

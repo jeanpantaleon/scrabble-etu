@@ -7,7 +7,7 @@ class gaddag
 {
 public:
     noeud * racine;
-    gaddag(noeud);
+    gaddag(noeud*);
     ~gaddag();
     noeud rechercher(lettre);
     void inserer(std::string);
