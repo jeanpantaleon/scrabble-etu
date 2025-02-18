@@ -7,7 +7,7 @@
 class noeud
 {
 public:
-    std::vector<noeud>* nSuivant;
+    std::vector<noeud*> nSuivant;
     lettre val;
     bool terminal;
 

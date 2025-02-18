@@ -6,7 +6,7 @@
 class gaddag
 {
 public:
-    noeud racine;
+    noeud * racine;
     gaddag(noeud);
     ~gaddag();
     noeud rechercher(lettre);
