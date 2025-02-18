@@ -38,12 +38,7 @@ int main() {
 
   gaddag g = gaddag();
 
-  g.inserer("caca");
-  g.inserer("cacb");
-  std::cout << g.rechercher("caca") << std::endl;
-  std::cout << g.rechercher("caco") << std::endl;
-  std::cout << g.rechercher("cac") << std::endl;
-  std::cout << g.rechercher("cacb") << std::endl;
-  
+  g.inserVariation("BATEAU");
+  std::cout << g.rechercher("B+ATEAU") << std::endl;
   return 0 ;
 }

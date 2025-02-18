@@ -18,6 +18,8 @@ noeud * gaddag::insererChar(char c, noeud * courant, bool terminal)
     {
         if(c == courant->nSuivant[i]->val)
         {
+            if(terminal)
+                courant->nSuivant[i]->terminal = true;
             return courant->nSuivant[i];
         }
     }
@@ -36,6 +38,22 @@ void gaddag::inserer(std::string mot)
     }
     insererChar(mot[i], courant, true);
 }
+
+void gaddag::inserVariation(std::string m)
+{
+    std::string tmp1;
+    std::string tmp2;
+    for(int i = 1; i <= m.size(); i++)
+    {
+        tmp1 = m.substr(i);
+        tmp2 = m.substr(0, i);
+        std::reverse(tmp2.begin(), tmp2.end());
+        tmp2.append("+");
+        tmp2.append(tmp1);
+        inserer(tmp2);
+    }
+}
+
 
 bool gaddag::rechercher(std::string l)
 {
@@ -61,3 +79,4 @@ noeud * gaddag::recherche_char(char c, noeud * courant)
     }
     return nullptr;
 }
+
