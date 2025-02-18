@@ -2,14 +2,11 @@
 
 noeud::noeud()
 {
-    nSuivant = nullptr;
-    val = lettre('a', 1);
-    this->terminal = false;
+    terminal = false;
 }
 
-noeud::noeud(bool terminal = false, lettre l  = lettre('a', 1))
+noeud::noeud(bool terminal, char l)
 {
-    nSuivant = nullptr;
     val = l;
     this->terminal = terminal;
 }

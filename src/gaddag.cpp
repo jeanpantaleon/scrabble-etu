@@ -2,45 +2,62 @@
 #include <iostream>
 #include <algorithm>
 
-gaddag::gaddag(noeud * racine)
+gaddag::gaddag()
 {
-    racine = racine;
+    racine = new noeud(false, 1);
 }
 
 gaddag::~gaddag()
 {
 }
 
-void gaddag::inserer(std::string mot)
+noeud * gaddag::insererChar(char c, noeud * courant, bool terminal)
 {
-    /**
-     * On commence par la première lettre du mot : existe-t-elle déjà dans le premier niveau ?
-     * Oui : on passe à la seconde lettre du mot : existe-t-elle déjà dans le niveau suivant ?
-     *  Oui : on passe à la 3e lettre du mot : existe-t-elle déjà dans le niveau suivant ?
-     *  Non : on rajoute une branche au noeud et on fait pareil pour la suite
-     * Non : on rajoute une branche au noeud et on fait pareil pour la suite
-     */
-    noeud temp;
-    int i = 0;
-    bool term = false;
-    if(std::find(racine->nSuivant.begin(), racine->nSuivant.end(), mot[i]) != racine->nSuivant.end()) {
-        i = 1;
-
-        if(std::find(racine->nSuivant.begin(), racine->nSuivant.end(), mot[i]) != racine->nSuivant.end()) {
-            i = 2;          
-
-        } else {
-            if(i == mot.length()-1) term = true;
-            racine->nSuivant.push_back(new noeud(term, lettre(mot[i], 1)));
+    int i;
+    for(i = 0; i < courant->nSuivant.size(); i++)
+    {
+        if(c == courant->nSuivant[i]->val)
+        {
+            return courant->nSuivant[i];
         }
-
-    } else {
-        if(i == mot.length()-1) term = true;
-        racine->nSuivant.push_back(new noeud(term, lettre(mot[i], 1)));
     }
+    courant->nSuivant.push_back(new noeud(terminal, c));
+    return courant->nSuivant[i];
 }
 
-noeud gaddag::rechercher(lettre l)
-{
 
+void gaddag::inserer(std::string mot)
+{
+    noeud * courant = racine;
+    int i;
+    for(i = 0; i < mot.size() - 1; i++)
+    {
+        courant = insererChar(mot[i], courant, false);
+    }
+    insererChar(mot[i], courant, true);
+}
+
+bool gaddag::rechercher(std::string l)
+{
+    noeud * courant = racine;
+    for (int i = 0; i < l.size(); i++)
+    {
+        courant = recherche_char(l[i], courant);
+        if(courant == nullptr)
+            return false;
+    }
+    if(courant->terminal)
+        return true;
+    return false;
+    
+}
+
+noeud * gaddag::recherche_char(char c, noeud * courant)
+{
+    for(int i = 0; i < courant->nSuivant.size(); i++)
+    {
+        if(courant->nSuivant[i]->val == c)
+            return courant->nSuivant[i];
+    }
+    return nullptr;
 }

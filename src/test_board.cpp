@@ -36,10 +36,14 @@ int main() {
   s.shuffle();  
   std::cout << s << std::endl;
 
-  gaddag g = gaddag(noeud(false, lettre('a',1)));
+  gaddag g = gaddag();
 
   g.inserer("caca");
   g.inserer("cacb");
+  std::cout << g.rechercher("caca") << std::endl;
+  std::cout << g.rechercher("caco") << std::endl;
+  std::cout << g.rechercher("cac") << std::endl;
+  std::cout << g.rechercher("cacb") << std::endl;
   
   return 0 ;
 }

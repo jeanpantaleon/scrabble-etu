@@ -7,8 +7,10 @@ class gaddag
 {
 public:
     noeud * racine;
-    gaddag(noeud*);
+    gaddag();
     ~gaddag();
-    noeud rechercher(lettre);
+    bool rechercher(std::string);
     void inserer(std::string);
+    noeud * recherche_char(char c, noeud * courant);
+    noeud * insererChar(char mot, noeud * courant, bool terminal);
 };

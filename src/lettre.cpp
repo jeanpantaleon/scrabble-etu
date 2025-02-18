@@ -26,4 +26,5 @@ lettre& lettre::operator=(const lettre& l)
 {
     this->caractere = l.caractere;
     this->points = l.points;
+    return *this;
 }
