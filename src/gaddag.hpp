@@ -14,4 +14,5 @@ public:
     void inserVariation(std::string m);
     noeud * recherche_char(char c, noeud * courant);
     noeud * insererChar(char mot, noeud * courant, bool terminal);
+    int chargerDict(std::string chemin);
 };

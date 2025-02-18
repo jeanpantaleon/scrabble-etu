@@ -38,7 +38,12 @@ int main() {
 
   gaddag g = gaddag();
 
-  g.inserVariation("BATEAU");
-  std::cout << g.rechercher("B+ATEAU") << std::endl;
+  g.chargerDict("./data/dico.txt");
+  
+  std::cout << g.rechercher("ABRICOTIER") << std::endl;
+  std::cout << g.rechercher("ABRICOT") << std::endl;
+  std::cout << g.rechercher("BLOUBIBOULGA") << std::endl;
+  std::cout << g.rechercher("CACA") << std::endl;
+  
   return 0 ;
 }
