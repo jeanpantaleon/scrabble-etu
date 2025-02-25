@@ -18,6 +18,9 @@ set(test_sources
   src/gaddag.hpp
   src/noeud.cpp
   src/noeud.hpp
+  src/etat.hpp
+  src/joueur.hpp
+  src/joueur.cpp
 )
 
 # Applications
