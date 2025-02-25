@@ -34,20 +34,26 @@ int main() {
 
   std::vector<Spot> spots_valides = {};
 
-  for(int i = 0; i<15; i++)
-  for(int j = 0; j < 15; j++)
+  for (int i = 0; i < 15; i++)
+  for (int j = 0; j < 15; j++)
   {
-    if(b(i, j).letter != 0){
+    if(b(i, j).letter == 0) {
       Spot s = b(i, j);
-      for(int bi = -1; bi < 2; bi+=2)
-      {
-        s = b(i+bi,j);
-        if(s.letter == 0) spots_valides.push_back(s);
+      if(b(i+1,j).letter != 0) {
+        spots_valides.push_back(s);
+        continue;
       }
-      for(int bj = -1; bj < 2; bj+=2)
-      {
-        s = b(i,j+bj);
-        if(s.letter == 0) spots_valides.push_back(s);
+      if(b(i-1,j).letter != 0) {
+        spots_valides.push_back(s);
+        continue;
+      }
+      if(b(i,j+1).letter != 0) {
+        spots_valides.push_back(s);
+        continue;
+      }
+      if(b(i,j-1).letter != 0) {
+        spots_valides.push_back(s);
+        continue;
       }
     }
   }
