@@ -2,6 +2,7 @@
 #include "sac_lettres.hpp"
 #include "gaddag.hpp"
 #include "etat.hpp"
+#include "position.hpp"
 
 #include <iostream>
 #include <sstream>
