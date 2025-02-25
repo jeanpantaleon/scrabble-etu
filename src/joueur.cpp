@@ -15,7 +15,7 @@ joueur::~joueur()
 {
 }
 
-void joueur::piocher(sac_lettres sac)
+void joueur::piocher(sac_lettres& sac)
 {
     while (chevalet.size() < taille_chevalet && !sac.sac.empty())
     {

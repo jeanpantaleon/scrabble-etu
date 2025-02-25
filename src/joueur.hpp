@@ -17,7 +17,7 @@ public:
     joueur();
     joueur(int taille_chevalet);
     ~joueur();
-    void piocher(sac_lettres sac);
+    void piocher(sac_lettres& sac);
 };
 
 #endif
