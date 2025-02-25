@@ -32,31 +32,35 @@ int main() {
 
   std::cout << b << std::endl ;
 
-  std::vector<position> spots_valides = {};
+  printf("Chargement de tous les spots valables pour être étudiés\n");
+
+  std::vector<position> spots_valides;
 
   for (int i = 0; i < 15; i++)
   for (int j = 0; j < 15; j++)
   {
     if(b(i, j).letter == 0) {
       Spot s = b(i, j);
-      if(b(i+1,j).letter != 0) {
+      if(i != 14 && b(i+1,j).letter != 0) {
         spots_valides.push_back(position(i,j));
         continue;
       }
-      if(b(i-1,j).letter != 0) {
+      if(i != 0 && b(i-1,j).letter != 0) {
         spots_valides.push_back(position(i,j));
         continue;
       }
-      if(b(i,j+1).letter != 0) {
+      if(j != 14 && b(i,j+1).letter != 0) {
         spots_valides.push_back(position(i,j));
         continue;
       }
-      if(b(i,j-1).letter != 0) {
+      if(j != 0 && b(i,j-1).letter != 0) {
         spots_valides.push_back(position(i,j));
         continue;
       }
     }
   }
+
+  printf("Spots chargés : %d\n", spots_valides.size());
 
   gaddag g = gaddag();
   g.chargerDict("./data/dico.txt");
