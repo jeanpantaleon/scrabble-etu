@@ -5,32 +5,32 @@
 
 sac_lettres::sac_lettres()
 {
-    ajouter_lettre(lettre('a',1),8);
-    ajouter_lettre(lettre('b',3),2);
-    ajouter_lettre(lettre('c',3),2);
-    ajouter_lettre(lettre('d',2),3);
-    ajouter_lettre(lettre('e',1),15);
-    ajouter_lettre(lettre('f',4),2);
-    ajouter_lettre(lettre('g',2),2);
-    ajouter_lettre(lettre('h',4),2);
-    ajouter_lettre(lettre('i',1),8);
-    ajouter_lettre(lettre('j',8),1);
-    ajouter_lettre(lettre('k',10),1);
-    ajouter_lettre(lettre('l',1),5);
-    ajouter_lettre(lettre('m',2),3);
-    ajouter_lettre(lettre('n',1),6);
-    ajouter_lettre(lettre('o',1),6);
-    ajouter_lettre(lettre('p',3),2);
-    ajouter_lettre(lettre('q',8),1);
-    ajouter_lettre(lettre('r',1),6);
-    ajouter_lettre(lettre('s',1),6);
-    ajouter_lettre(lettre('t',1),6);
-    ajouter_lettre(lettre('u',1),6);
-    ajouter_lettre(lettre('v',4),2);
-    ajouter_lettre(lettre('w',10),1);
-    ajouter_lettre(lettre('x',10),1);
-    ajouter_lettre(lettre('y',10),1);
-    ajouter_lettre(lettre('z',10),1);
+    ajouter_lettre(lettre('A',1),8);
+    ajouter_lettre(lettre('B',3),2);
+    ajouter_lettre(lettre('C',3),2);
+    ajouter_lettre(lettre('D',2),3);
+    ajouter_lettre(lettre('E',1),15);
+    ajouter_lettre(lettre('F',4),2);
+    ajouter_lettre(lettre('G',2),2);
+    ajouter_lettre(lettre('H',4),2);
+    ajouter_lettre(lettre('I',1),8);
+    ajouter_lettre(lettre('J',8),1);
+    ajouter_lettre(lettre('K',10),1);
+    ajouter_lettre(lettre('L',1),5);
+    ajouter_lettre(lettre('M',2),3);
+    ajouter_lettre(lettre('N',1),6);
+    ajouter_lettre(lettre('O',1),6);
+    ajouter_lettre(lettre('P',3),2);
+    ajouter_lettre(lettre('Q',8),1);
+    ajouter_lettre(lettre('R',1),6);
+    ajouter_lettre(lettre('S',1),6);
+    ajouter_lettre(lettre('T',1),6);
+    ajouter_lettre(lettre('U',1),6);
+    ajouter_lettre(lettre('V',4),2);
+    ajouter_lettre(lettre('W',10),1);
+    ajouter_lettre(lettre('X',10),1);
+    ajouter_lettre(lettre('Y',10),1);
+    ajouter_lettre(lettre('Z',10),1);
 
     rng = std::default_random_engine(seed());
 }
