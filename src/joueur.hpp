@@ -18,7 +18,6 @@ public:
     joueur(int taille_chevalet);
     ~joueur();
     void piocher(sac_lettres sac);
-    
 };
 
 #endif
