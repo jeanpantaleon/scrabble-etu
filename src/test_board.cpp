@@ -55,6 +55,9 @@ int main() {
   gaddag g = gaddag();
   g.chargerDict("./data/dico.txt");
 
+  joueur j = joueur();
+
+
   std::cout << spots_valides.size() << std::endl;
 
   std::vector<etat> pile_etat = {};
@@ -63,7 +66,8 @@ int main() {
   etat etat_init;
   etat_init.case_jouée = position(0,0);
   etat_init.lettres_jouées = {};
-  etat_init.noeud_actuel = g.racine;
+  etat_init.lettre_a_jouer = j.chevalet;
+  etat_init.noeud_courant = g.racine;
 
   pile_etat.push_back(etat_init);
 

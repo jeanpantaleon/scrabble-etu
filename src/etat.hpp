@@ -13,6 +13,6 @@ struct etat
 {
     position case_jouée;
     std::vector<char> lettres_jouées;
-    joueur j;
-    noeud * noeud_actuel;
+    std::vector<lettre> lettre_a_jouer;
+    noeud * noeud_courant;
 };
