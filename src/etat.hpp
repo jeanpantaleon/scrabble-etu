@@ -27,6 +27,32 @@ struct etat
         noeud_courant = nullptr;
     }
 
+    etat(bool _vertical)
+    {
+        vertical = _vertical;
+        invert = false;
+        point = 0;
+        mult = 1;
+        noeud_courant = nullptr;
+    }
+
+    etat(const etat &other)
+    {
+        case_jouée = other.case_jouée;
+        spot_init = other.spot_init;
+        
+        for(char lettre : other.lettres_jouées)
+            lettres_jouées.push_back(lettre);
+        for(lettre lettre : other.lettre_a_jouer)
+            lettre_a_jouer.push_back(lettre);
+
+        noeud_courant = other.noeud_courant;
+        vertical = other.vertical;
+        invert = other.invert;
+        point = other.point;
+        mult = other.mult;
+    }
+
     void avance()
     {
         if(vertical & invert)
@@ -44,6 +70,26 @@ struct etat
         else if(!vertical & !invert)
         {
             case_jouée.x++;
+        }
+    }
+
+    position avance2()
+    {
+        if(vertical & invert)
+        {
+            return position(case_jouée.x, case_jouée.y - 1);
+        }
+        else if(vertical & !invert)
+        {
+            return position(case_jouée.x, case_jouée.y + 1);
+        }
+        else if(!vertical & invert)
+        {
+            return position(case_jouée.x - 1, case_jouée.y);
+        }
+        else if(!vertical & !invert)
+        {
+            return position(case_jouée.x + 1, case_jouée.y);
         }
     }
 
