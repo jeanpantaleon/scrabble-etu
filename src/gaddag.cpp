@@ -31,6 +31,10 @@ noeud * gaddag::insererChar(char c, noeud * courant, bool terminal)
 
 void gaddag::inserer(std::string mot)
 {
+    /* std::fstream file;
+    file.open("./data/out.txt",std::ios::app|std::ios::out|std::ios::binary);
+    file << mot << std::endl;
+    file.close(); */
     noeud * courant = racine;
     int i;
     for(i = 0; i < mot.size() - 1; i++)
@@ -91,7 +95,8 @@ int gaddag::chargerDict(std::string chemin) {
     }
 
     while (getline(input_file, line)) {
-        this->inserer(line);
+        // this->inserer(line);
+        this->inserVariation(line);
     }
 
     input_file.close();
