@@ -71,11 +71,11 @@ struct etat
         }
         else if(!vertical & invert)
         {
-            case_jouée.x--;
+            case_jouée.x++;
         }
         else if(!vertical & !invert)
         {
-            case_jouée.x++;
+            case_jouée.x--;
         }
     }
 
@@ -108,14 +108,15 @@ struct etat
             noeud_courant = noeud_temp;
             if(lettre.caractere == '+')
             {
-                lettres_jouées.push_back(lettre.caractere);
+                lettres_jouées.push_back('+');
                 invert = true;
-                case_jouée = spot_init; 
+                case_jouée = spot_init;
             }
             else
             {
                 lettres_jouées.push_back(lettre.caractere);
-                point += b.apply_letter(lettre.points);
+                // std::cout << "lettre : " << lettre.caractere << " , point : " << lettre.points << " , mult : " << int(b.letter_factor) << std::endl;
+                point += (lettre.points * b.letter_factor); //b.apply_letter(lettre.points);
                 avance();
             }
             if(b.word_factor > 1)
