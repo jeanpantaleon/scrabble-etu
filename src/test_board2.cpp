@@ -116,7 +116,7 @@ int main() {
   /**
     * Si l'état est final
   */
- int n = 14;
+ int n = 16;
   etat etat_init;
   etat_init.case_jouée = spots_valides[n];
   etat_init.spot_init = etat_init.case_jouée;
@@ -183,6 +183,8 @@ int main() {
       }
     }
   }
+
+  etat meilleur;
   
   for(int i = 0; i < etats_finaux.size(); i++)
   {
@@ -190,8 +192,28 @@ int main() {
     {
       std::cout << etats_finaux[i].lettres_jouées[j];
     }
-    std::cout << " : " << etats_finaux[i].point << std::endl;
+    if(meilleur.point < etats_finaux[i].point)
+      meilleur = etats_finaux[i];
   }
+
+  printf("Le meilleur coup va rapporter %d points\n", meilleur.point);
+
+  bool plusse = false;
+  int pos = 0;
+  for(int i = 0; i < meilleur.lettres_jouées.size(); i++)
+  {
+    if(plusse) {
+      b(meilleur.spot_init.y, meilleur.spot_init.x + (i - pos )).letter = meilleur.lettres_jouées[i];
+    } else {
+      if(meilleur.lettres_jouées[i] == '+') {
+        plusse = true;
+        pos = i;
+      } else 
+        b(meilleur.spot_init.y, meilleur.spot_init.x - i ).letter = meilleur.lettres_jouées[i];
+    }
+  }
+
+  std::cout << b;
 
   // std::cout << b;
   std::cout << spots_valides[n].x << " " << spots_valides[n].y << " : " << int(b(spots_valides[n].y, spots_valides[n].x).bonus.letter_factor);
