@@ -71,7 +71,7 @@ bool gaddag::rechercher(std::string l)
     
 }
 
-noeud * gaddag::recherche_char(char c, noeud * courant)
+noeud * gaddag::recherche_char(char c, noeud * courant) const
 {
     for(int i = 0; i < courant->nSuivant.size(); i++)
     {

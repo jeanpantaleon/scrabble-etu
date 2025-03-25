@@ -21,7 +21,9 @@ set(test_sources
   src/etat.hpp
   src/joueur.hpp
   src/joueur.cpp
+  src/points.hpp
 )
 
 # Applications
 add_executable(test_board ${test_sources} src/test_board.cpp)
+add_executable(test_board2 ${test_sources} src/test_board2.cpp)
