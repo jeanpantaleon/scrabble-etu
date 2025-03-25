@@ -36,22 +36,28 @@ struct etat
         noeud_courant = nullptr;
     }
 
-    etat(const etat &other)
+    /* etat(const etat &other)
     {
         case_jouée = other.case_jouée;
         spot_init = other.spot_init;
-        
+
+        lettres_jouées = {};
+        lettre_a_jouer = {};
+
+        printf("bef");
+
         for(char lettre : other.lettres_jouées)
             lettres_jouées.push_back(lettre);
         for(lettre lettre : other.lettre_a_jouer)
             lettre_a_jouer.push_back(lettre);
 
+        printf("bef");
         noeud_courant = other.noeud_courant;
         vertical = other.vertical;
         invert = other.invert;
         point = other.point;
         mult = other.mult;
-    }
+    } */
 
     void avance()
     {
