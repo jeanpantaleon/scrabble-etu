@@ -127,8 +127,6 @@ int main() {
         /**
         * Si l'état est final
         */
-
-        printf("salut salut\n");
         etat_temp = pile_etat.back();
         pile_etat.pop_back();
 
@@ -139,12 +137,10 @@ int main() {
         Spot sp = b(etat_temp.case_jouée.y, etat_temp.case_jouée.x);
         if(sp.letter != 0) // La position est occupée
         {
-
-            printf("Cet ca%c\n", sp.letter);
             noeud* noeud = g.recherche_char(sp.letter, etat_temp.noeud_courant);
             if(noeud) // Si on a bien un noeud suivant qui est la lettre
             {
-                etat nouvel_etat(&etat_temp);
+                etat nouvel_etat = etat_temp;
                 nouvel_etat.avance();
                 nouvel_etat.noeud_courant = noeud;
                 nouvel_etat.lettres_jouées.push_back(sp.letter);
@@ -156,7 +152,7 @@ int main() {
             noeud* noeud_plus = g.recherche_char('+', etat_temp.noeud_courant);
             if(noeud_plus)
             {
-                etat nouvel_etat(&etat_temp);
+                etat nouvel_etat = etat_temp;
                 nouvel_etat.case_jouée = nouvel_etat.spot_init;
                 nouvel_etat.invert = true;
                 nouvel_etat.avance();
@@ -165,14 +161,13 @@ int main() {
 
                 pile_etat.push_back(nouvel_etat);
             }
-            printf("Coucououu\n");
             noeud* noeud_suivant;
             for(int i = 0; i < etat_temp.lettre_a_jouer.size(); i++)
             {
                 noeud_suivant = g.recherche_char(etat_temp.lettre_a_jouer[i].caractere, etat_temp.noeud_courant);
                 if(noeud_suivant)
                 {
-                    etat nouvel_etat(&etat_temp);
+                    etat nouvel_etat = etat_temp;
                     nouvel_etat.noeud_courant = noeud_suivant;
                     nouvel_etat.avance();
                     nouvel_etat.lettres_jouées.push_back(etat_temp.lettre_a_jouer[i].caractere);
