@@ -91,7 +91,7 @@ int gaddag::chargerDict(std::string chemin) {
     }
 
     while (getline(input_file, line)) {
-        this->inserer(line);
+        this->inserVariation(line);
     }
 
     input_file.close();

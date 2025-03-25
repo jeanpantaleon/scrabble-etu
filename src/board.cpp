@@ -7,7 +7,7 @@ Board::Board() {
   //Triple word spots
   {
     Spot s(1, 3) ;
-    static const unsigned char sz = 9 ;
+    static const unsigned char sz = 8 ;
     static unsigned char triple_words[sz] = {
       0, 7, 14,
       105, 119,
