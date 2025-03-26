@@ -5,6 +5,7 @@
 #include "joueur.hpp"
 #include "noeud.hpp"
 #include "position.hpp"
+#include "board.hpp"
 
 struct Etat
 {
@@ -23,6 +24,7 @@ struct Etat
 
     void avance();
     bool est_terminal();
+    void appliquer_etat(Board &board);
 
     /* bool dansDico(const gaddag &dico, lettre lettre, Bonus b)
     {

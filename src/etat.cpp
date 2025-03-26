@@ -42,3 +42,26 @@ bool Etat::est_terminal()
 {
     return noeud_courant->terminal;
 }
+
+/**
+ * @brief Fonction pour appliquer l'état sur un plateau
+ * @param Board le plateau de jeu sur lequel appliquer le coup
+ * @warning L'utilisateur de la fonction doit s'assurer que le coup est valide !
+ */
+void Etat::appliquer_etat(Board &board)
+{
+    bool plus_passe = false;
+    int pos = 0;
+    for(int i = 0; i < lettres_jouees.size(); i++)
+    {
+        if(lettres_jouees[i] == '+') {
+            plus_passe = true;
+            pos = i;
+        } else {
+            int offset = plus_passe ?
+                            (i - pos) :
+                            (-i);
+            board(spot_initial.y, spot_initial.x + offset).letter = lettres_jouees[i];
+        }
+    }
+}

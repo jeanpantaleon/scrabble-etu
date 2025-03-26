@@ -198,20 +198,7 @@ int main() {
 
   printf("Le meilleur coup va rapporter %d points\n", meilleur_etat.points);
 
-  bool plusse = false;
-  int pos = 0;
-  for(int i = 0; i < meilleur_etat.lettres_jouees.size(); i++)
-  {
-    if(plusse) {
-      b(meilleur_etat.spot_initial.y, meilleur_etat.spot_initial.x + (i - pos )).letter = meilleur_etat.lettres_jouees[i];
-    } else {
-      if(meilleur_etat.lettres_jouees[i] == '+') {
-        plusse = true;
-        pos = i;
-      } else 
-        b(meilleur_etat.spot_initial.y, meilleur_etat.spot_initial.x - i ).letter = meilleur_etat.lettres_jouees[i];
-    }
-  }
+  meilleur_etat.appliquer_etat(b);
 
   std::cout << b << std::endl;
 
