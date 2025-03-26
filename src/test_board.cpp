@@ -88,13 +88,15 @@ int main() {
 
   std::cout << std::endl;
 
-  std::vector<Etat> pile_etat = {};
   std::vector<Etat> etats_finaux = {};
 
+  std::vector<Etat> pile_etat = {};
   for (Position spot_valide : spots_valides) {
 
+    
+
   }
- int n = 16;
+ int n = 14;
   Etat etat_init;
   etat_init.case_jouee = spots_valides[n];
   etat_init.spot_initial = etat_init.case_jouee;
