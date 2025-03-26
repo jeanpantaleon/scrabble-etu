@@ -65,3 +65,16 @@ void Etat::appliquer_etat(Board &board)
         }
     }
 }
+
+
+void Etat::afficher_coup()
+{
+    printf("Ce coup va jouer le mot ");
+
+    for(int j = 0; j < lettres_jouees.size(); j++)
+    {
+      std::cout << lettres_jouees[j];
+    }
+
+    printf(" et vaut %d points\n", points);
+}

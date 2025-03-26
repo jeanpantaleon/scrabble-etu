@@ -80,105 +80,103 @@ int main() {
   Joueur j = Joueur();
   j.piocher(s);
 
+  printf("Le joueur a les lettres : ");
+
   for(int i = 0; i < j.chevalet.size(); i++) {
     Noeud * prochain_noeud = g.recherche_char(j.chevalet[i].caractere, g.racine);
     if(prochain_noeud == nullptr) continue;
-    printf(&(prochain_noeud)->valeur);
+    std::cout << &(prochain_noeud)->valeur << " ";
   }
-
   std::cout << std::endl;
 
   std::vector<Etat> etats_finaux = {};
 
-  std::vector<Etat> pile_etat = {};
   for (Position spot_valide : spots_valides) {
 
+    std::vector<Etat> pile_etat = {};
+    
+    Etat etat_init;
+    etat_init.case_jouee = spot_valide;
+    etat_init.spot_initial = etat_init.case_jouee;
+    etat_init.lettres_jouees = {};
+    etat_init.lettres_restantes = j.chevalet;
+    etat_init.noeud_courant = g.racine;
+
+    pile_etat.push_back(etat_init);
+
+    Spot sp;
+    Etat etat_courant;
+    Etat nouvel_etat;
+    Noeud * noeud_tmp_gaddag;
+
+    while (pile_etat.size() > 0)
+    {
+        etat_courant = pile_etat.back();
+        pile_etat.pop_back();
+        nouvel_etat = etat_courant;
+        sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
+
+        if(etat_courant.est_terminal() && sp.letter == 0)
+        {
+        etats_finaux.push_back(etat_courant);
+        }
+
+        if(sp.letter != 0)
+        {
+        noeud_tmp_gaddag = g.recherche_char(sp.letter, etat_courant.noeud_courant);
+        if(noeud_tmp_gaddag)
+        {
+            nouvel_etat.lettres_jouees.push_back(sp.letter);
+            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+            nouvel_etat.avance();
+            nouvel_etat.points += sp.bonus.apply_letter(p.charToLettre(sp.letter).points);
+            pile_etat.push_back(nouvel_etat);
+        }
+        }
+        else
+        {
+        noeud_tmp_gaddag = g.recherche_char('+', etat_courant.noeud_courant);
+        if(noeud_tmp_gaddag)
+        {
+            nouvel_etat.lettres_jouees.push_back('+');
+            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+            nouvel_etat.case_jouee = nouvel_etat.spot_initial;
+            nouvel_etat.invert = true;
+            nouvel_etat.avance();
+            pile_etat.push_back(nouvel_etat);
+            nouvel_etat = etat_courant;
+        }
+        for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
+        {
+            noeud_tmp_gaddag = g.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+            if(noeud_tmp_gaddag)
+            {
+            nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
+            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+            nouvel_etat.avance();
+            nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
+            nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+            pile_etat.push_back(nouvel_etat);
+            nouvel_etat = etat_courant;
+            }
+        }
+        }
+    }
     
 
   }
  int n = 14;
-  Etat etat_init;
-  etat_init.case_jouee = spots_valides[n];
-  etat_init.spot_initial = etat_init.case_jouee;
-  etat_init.lettres_jouees = {};
-  etat_init.lettres_restantes = j.chevalet;
-  etat_init.noeud_courant = g.racine;
-
-  pile_etat.push_back(etat_init);
-
-  Spot sp;
-  Etat etat_courant;
-  Etat nouvel_etat;
-  Noeud * noeud_tmp_gaddag;
-
-  while (pile_etat.size() > 0)
-  {
-    etat_courant = pile_etat.back();
-    pile_etat.pop_back();
-    nouvel_etat = etat_courant;
-    sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
-
-    if(etat_courant.est_terminal() && sp.letter == 0)
-    {
-      etats_finaux.push_back(etat_courant);
-    }
-
-    if(sp.letter != 0)
-    {
-      noeud_tmp_gaddag = g.recherche_char(sp.letter, etat_courant.noeud_courant);
-      if(noeud_tmp_gaddag)
-      {
-        nouvel_etat.lettres_jouees.push_back(sp.letter);
-        nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-        nouvel_etat.avance();
-        nouvel_etat.points += sp.bonus.apply_letter(p.charToLettre(sp.letter).points);
-        pile_etat.push_back(nouvel_etat);
-      }
-    }
-    else
-    {
-      noeud_tmp_gaddag = g.recherche_char('+', etat_courant.noeud_courant);
-      if(noeud_tmp_gaddag)
-      {
-        nouvel_etat.lettres_jouees.push_back('+');
-        nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-        nouvel_etat.case_jouee = nouvel_etat.spot_initial;
-        nouvel_etat.invert = true;
-        nouvel_etat.avance();
-        pile_etat.push_back(nouvel_etat);
-        nouvel_etat = etat_courant;
-      }
-      for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-      {
-        noeud_tmp_gaddag = g.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-        if(noeud_tmp_gaddag)
-        {
-          nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
-          nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-          nouvel_etat.avance();
-          nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
-          nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-          pile_etat.push_back(nouvel_etat);
-          nouvel_etat = etat_courant;
-        }
-      }
-    }
-  }
+  
 
   Etat meilleur_etat;
   
   for(int i = 0; i < etats_finaux.size(); i++)
   {
-    for(int j = 0; j < etats_finaux[i].lettres_jouees.size(); j++)
-    {
-      std::cout << etats_finaux[i].lettres_jouees[j];
-    }
-    std::cout << " : "  << etats_finaux[i].points << std::endl;
     if(meilleur_etat.points < etats_finaux[i].points)
       meilleur_etat = etats_finaux[i];
   }
 
-  printf("Le meilleur coup va rapporter %d points\n", meilleur_etat.points);
+  meilleur_etat.afficher_coup();
 
   meilleur_etat.appliquer_etat(b);
 

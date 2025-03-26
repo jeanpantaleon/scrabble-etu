@@ -25,6 +25,7 @@ struct Etat
     void avance();
     bool est_terminal();
     void appliquer_etat(Board &board);
+    void afficher_coup();
 
     /* bool dansDico(const gaddag &dico, lettre lettre, Bonus b)
     {
