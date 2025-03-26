@@ -66,7 +66,7 @@ int main() {
   }
   
 
-  printf("Spots chargés : %d\n", spots_valides.size());
+  printf("Spots chargés : %d\n", (int) spots_valides.size());
 
   Gaddag g = Gaddag();
   g.chargerDict("./data/dico.txt");
