@@ -22,11 +22,11 @@ void Etat::avance()
 {
     if(sens_vertical & invert)
     {
-        case_jouee.y--;
+        case_jouee.y++;
     }
     else if(sens_vertical & !invert)
     {
-        case_jouee.y++;
+        case_jouee.y--;
     }
     else if(!sens_vertical & invert)
     {
