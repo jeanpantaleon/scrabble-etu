@@ -6,18 +6,18 @@
 #include "lettre.hpp"
 #include "sac_lettres.hpp"
 
-class joueur
+class Joueur
 {
 private:
     int taille_chevalet;
 
 public:
-    std::vector<lettre> chevalet;
+    std::vector<Lettre> chevalet;
 
-    joueur();
-    joueur(int taille_chevalet);
-    ~joueur();
-    void piocher(sac_lettres& sac);
+    Joueur();
+    Joueur(int taille_chevalet);
+    ~Joueur();
+    void piocher(SacDeLettres& sac);
 };
 
 #endif

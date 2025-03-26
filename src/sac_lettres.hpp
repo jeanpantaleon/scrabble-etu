@@ -7,20 +7,20 @@
 #include <random>
 #include <iostream> 
 
-class sac_lettres
+class SacDeLettres
 {
 private:
     std::random_device seed;
     std::default_random_engine rng;
 public:
-    std::vector<lettre> sac;
+    std::vector<Lettre> sac;
     
-    sac_lettres();
-    void ajouter_lettre(lettre,int);
-    void shuffle();
-    ~sac_lettres();
-    friend std::ostream& operator<< (std::ostream& os, const sac_lettres& s);    
-    lettre prendreLettre();  
+    SacDeLettres();
+    void ajouter_lettre(Lettre,int);
+    void melanger();
+    ~SacDeLettres();
+    friend std::ostream& operator<< (std::ostream& os, const SacDeLettres& s);    
+    Lettre prendreLettre();  
 };
 
 #endif

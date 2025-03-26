@@ -1,11 +1,11 @@
 #ifndef POSITION_HPP
 #define POSITION_HPP
 
-struct position {
+struct Position {
     int x, y;
 
-    position() : x(0), y(0) {};
-    position(int _x, int _y) : x(_x), y(_y) {};
+    Position() : x(0), y(0) {};
+    Position(int _x, int _y) : x(_x), y(_y) {};
 };
 
 #endif

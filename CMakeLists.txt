@@ -19,6 +19,7 @@ set(test_sources
   src/noeud.cpp
   src/noeud.hpp
   src/etat.hpp
+  src/etat.cpp
   src/joueur.hpp
   src/joueur.cpp
   src/points.hpp

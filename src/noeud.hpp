@@ -4,16 +4,16 @@
 #include <vector>
 #include "lettre.hpp"
 
-class noeud
+class Noeud
 {
 public:
-    std::vector<noeud*> nSuivant;
-    char val;
+    std::vector<Noeud*> noeuds_suivants;
+    char valeur;
     bool terminal;
 
-    noeud();
-    noeud(bool terminal, char l);
-    ~noeud();
+    Noeud();
+    Noeud(bool terminal, char l);
+    ~Noeud();
 };
 
 #endif

@@ -3,16 +3,18 @@
 #include "noeud.hpp"
 #include "lettre.hpp"
 
-class gaddag
+class Gaddag
 {
 public:
-    noeud * racine;
-    gaddag();
-    ~gaddag();
+    Noeud * racine;
+    
+    Gaddag();
+    ~Gaddag();
+
     bool rechercher(std::string);
     void inserer(std::string);
     void inserVariation(std::string m);
-    noeud * recherche_char(char c, noeud * courant) const;
-    noeud * insererChar(char mot, noeud * courant, bool terminal);
+    Noeud * recherche_char(char c, Noeud * courant) const;
+    Noeud * insererChar(char mot, Noeud * courant, bool terminal);
     int chargerDict(std::string chemin);
 };

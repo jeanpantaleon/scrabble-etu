@@ -1,21 +1,21 @@
 #include "joueur.hpp"
 
-joueur::joueur()
+Joueur::Joueur()
 {
     taille_chevalet = 7;
 }
 
-joueur::joueur(int taille_chevalet)
+Joueur::Joueur(int taille_chevalet)
 {
     this->taille_chevalet = taille_chevalet;
 }
 
 
-joueur::~joueur()
+Joueur::~Joueur()
 {
 }
 
-void joueur::piocher(sac_lettres& sac)
+void Joueur::piocher(SacDeLettres& sac)
 {
     while (chevalet.size() < taille_chevalet && !sac.sac.empty())
     {

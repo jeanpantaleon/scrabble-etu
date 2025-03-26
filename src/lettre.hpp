@@ -1,7 +1,7 @@
 #ifndef _LETTRE_HPP_
 #define _LETTRE_HPP_
 
-class lettre
+class Lettre
 {
 private:
 
@@ -9,11 +9,12 @@ public:
     char caractere;
     int points;
 
-    lettre();
-    lettre(char c, int p);
+    Lettre();
+    Lettre(char c, int p);
+    
     int prendrePoint();
-    bool operator==(const lettre &l);
-    lettre& operator=(const lettre& l);
+    bool operator==(const Lettre &l);
+    Lettre& operator=(const Lettre& l);
 };
 
 #endif

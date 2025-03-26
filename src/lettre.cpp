@@ -1,28 +1,28 @@
 #include "lettre.hpp"
 
-lettre::lettre(char c, int p)
+Lettre::Lettre(char c, int p)
 {
     caractere = c;
     points = p;
 }
 
-lettre::lettre()
+Lettre::Lettre()
 {
     
 }
 
 
-int lettre::prendrePoint()
+int Lettre::prendrePoint()
 {
     return points;
 }
 
-bool lettre::operator==(const lettre& l)
+bool Lettre::operator==(const Lettre& l)
 {
     return this->caractere == l.caractere;
 }
 
-lettre& lettre::operator=(const lettre& l)
+Lettre& Lettre::operator=(const Lettre& l)
 {
     this->caractere = l.caractere;
     this->points = l.points;

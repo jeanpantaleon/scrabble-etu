@@ -1,16 +1,16 @@
 #include "noeud.hpp"
 
-noeud::noeud()
+Noeud::Noeud() :
+    terminal(false)
 {
-    terminal = false;
 }
 
-noeud::noeud(bool terminal, char l)
+Noeud::Noeud(bool _terminal, char l) :
+    valeur(l),
+    terminal(_terminal)
 {
-    val = l;
-    this->terminal = terminal;
 }
 
-noeud::~noeud()
+Noeud::~Noeud()
 {
 }

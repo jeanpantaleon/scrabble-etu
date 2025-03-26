@@ -3,39 +3,39 @@
 #include <algorithm>
 #include <iostream>
 
-sac_lettres::sac_lettres()
+SacDeLettres::SacDeLettres()
 {
-    ajouter_lettre(lettre('A',1),8);
-    ajouter_lettre(lettre('B',3),2);
-    ajouter_lettre(lettre('C',3),2);
-    ajouter_lettre(lettre('D',2),3);
-    ajouter_lettre(lettre('E',1),15);
-    ajouter_lettre(lettre('F',4),2);
-    ajouter_lettre(lettre('G',2),2);
-    ajouter_lettre(lettre('H',4),2);
-    ajouter_lettre(lettre('I',1),8);
-    ajouter_lettre(lettre('J',8),1);
-    ajouter_lettre(lettre('K',10),1);
-    ajouter_lettre(lettre('L',1),5);
-    ajouter_lettre(lettre('M',2),3);
-    ajouter_lettre(lettre('N',1),6);
-    ajouter_lettre(lettre('O',1),6);
-    ajouter_lettre(lettre('P',3),2);
-    ajouter_lettre(lettre('Q',8),1);
-    ajouter_lettre(lettre('R',1),6);
-    ajouter_lettre(lettre('S',1),6);
-    ajouter_lettre(lettre('T',1),6);
-    ajouter_lettre(lettre('U',1),6);
-    ajouter_lettre(lettre('V',4),2);
-    ajouter_lettre(lettre('W',10),1);
-    ajouter_lettre(lettre('X',10),1);
-    ajouter_lettre(lettre('Y',10),1);
-    ajouter_lettre(lettre('Z',10),1);
+    ajouter_lettre(Lettre('A',1),8);
+    ajouter_lettre(Lettre('B',3),2);
+    ajouter_lettre(Lettre('C',3),2);
+    ajouter_lettre(Lettre('D',2),3);
+    ajouter_lettre(Lettre('E',1),15);
+    ajouter_lettre(Lettre('F',4),2);
+    ajouter_lettre(Lettre('G',2),2);
+    ajouter_lettre(Lettre('H',4),2);
+    ajouter_lettre(Lettre('I',1),8);
+    ajouter_lettre(Lettre('J',8),1);
+    ajouter_lettre(Lettre('K',10),1);
+    ajouter_lettre(Lettre('L',1),5);
+    ajouter_lettre(Lettre('M',2),3);
+    ajouter_lettre(Lettre('N',1),6);
+    ajouter_lettre(Lettre('O',1),6);
+    ajouter_lettre(Lettre('P',3),2);
+    ajouter_lettre(Lettre('Q',8),1);
+    ajouter_lettre(Lettre('R',1),6);
+    ajouter_lettre(Lettre('S',1),6);
+    ajouter_lettre(Lettre('T',1),6);
+    ajouter_lettre(Lettre('U',1),6);
+    ajouter_lettre(Lettre('V',4),2);
+    ajouter_lettre(Lettre('W',10),1);
+    ajouter_lettre(Lettre('X',10),1);
+    ajouter_lettre(Lettre('Y',10),1);
+    ajouter_lettre(Lettre('Z',10),1);
 
     rng = std::default_random_engine(seed());
 }
 
-void sac_lettres::ajouter_lettre(lettre l, int exemplaires)
+void SacDeLettres::ajouter_lettre(Lettre l, int exemplaires)
 {
     for (int i = 0; i < exemplaires; i++)
     {
@@ -43,7 +43,7 @@ void sac_lettres::ajouter_lettre(lettre l, int exemplaires)
     }
 }
 
-std::ostream& operator<<(std::ostream& os, const sac_lettres& s)
+std::ostream& operator<<(std::ostream& os, const SacDeLettres& s)
 {
     os << "[";
     for (int i = 0; i < s.sac.size(); i++)
@@ -54,11 +54,11 @@ std::ostream& operator<<(std::ostream& os, const sac_lettres& s)
     return os;
 }
 
-sac_lettres::~sac_lettres()
+SacDeLettres::~SacDeLettres()
 {
 }
 
-void sac_lettres::shuffle()
+void SacDeLettres::melanger()
 {
     /* std::uniform_int_distribution u(0,99);
     unsigned i = u(rng);
@@ -66,9 +66,9 @@ void sac_lettres::shuffle()
     std::shuffle(sac.begin(), sac.end(), rng);
 }
 
-lettre sac_lettres::prendreLettre()
+Lettre SacDeLettres::prendreLettre()
 {
-    lettre tmp = sac.back();
+    Lettre tmp = sac.back();
     sac.pop_back();
     return tmp;
 }

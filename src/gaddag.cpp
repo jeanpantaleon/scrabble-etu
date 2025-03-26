@@ -3,39 +3,39 @@
 #include <algorithm>
 #include <fstream>
 
-gaddag::gaddag()
+Gaddag::Gaddag()
 {
-    racine = new noeud(false, 1);
+    racine = new Noeud(false, 1);
 }
 
-gaddag::~gaddag()
+Gaddag::~Gaddag()
 {
 }
 
-noeud * gaddag::insererChar(char c, noeud * courant, bool terminal)
+Noeud * Gaddag::insererChar(char c, Noeud * courant, bool terminal)
 {
     int i;
-    for(i = 0; i < courant->nSuivant.size(); i++)
+    for(i = 0; i < courant->noeuds_suivants.size(); i++)
     {
-        if(c == courant->nSuivant[i]->val)
+        if(c == courant->noeuds_suivants[i]->valeur)
         {
             if(terminal)
-                courant->nSuivant[i]->terminal = true;
-            return courant->nSuivant[i];
+                courant->noeuds_suivants[i]->terminal = true;
+            return courant->noeuds_suivants[i];
         }
     }
-    courant->nSuivant.push_back(new noeud(terminal, c));
-    return courant->nSuivant[i];
+    courant->noeuds_suivants.push_back(new Noeud(terminal, c));
+    return courant->noeuds_suivants[i];
 }
 
 
-void gaddag::inserer(std::string mot)
+void Gaddag::inserer(std::string mot)
 {
     /* std::fstream file;
     file.open("./data/out.txt",std::ios::app|std::ios::out|std::ios::binary);
     file << mot << std::endl;
     file.close(); */
-    noeud * courant = racine;
+    Noeud * courant = racine;
     int i;
     for(i = 0; i < mot.size() - 1; i++)
     {
@@ -44,7 +44,7 @@ void gaddag::inserer(std::string mot)
     insererChar(mot[i], courant, true);
 }
 
-void gaddag::inserVariation(std::string m)
+void Gaddag::inserVariation(std::string m)
 {
     std::string tmp1;
     std::string tmp2;
@@ -60,9 +60,9 @@ void gaddag::inserVariation(std::string m)
 }
 
 
-bool gaddag::rechercher(std::string l)
+bool Gaddag::rechercher(std::string l)
 {
-    noeud * courant = racine;
+    Noeud * courant = racine;
     for (int i = 0; i < l.size(); i++)
     {
         courant = recherche_char(l[i], courant);
@@ -75,17 +75,17 @@ bool gaddag::rechercher(std::string l)
     
 }
 
-noeud * gaddag::recherche_char(char c, noeud * courant) const
+Noeud * Gaddag::recherche_char(char c, Noeud * courant) const
 {
-    for(int i = 0; i < courant->nSuivant.size(); i++)
+    for(int i = 0; i < courant->noeuds_suivants.size(); i++)
     {
-        if(courant->nSuivant[i]->val == c)
-            return courant->nSuivant[i];
+        if(courant->noeuds_suivants[i]->valeur == c)
+            return courant->noeuds_suivants[i];
     }
     return nullptr;
 }
 
-int gaddag::chargerDict(std::string chemin) {
+int Gaddag::chargerDict(std::string chemin) {
     std::string line;
 
     std::ifstream input_file(chemin);
