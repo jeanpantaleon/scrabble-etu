@@ -1,3 +1,6 @@
+#ifndef _GADDAG_HPP_
+#define _GADDAG_HPP_
+
 #include <string>
 
 #include "noeud.hpp"
@@ -18,3 +21,5 @@ public:
     Noeud * insererChar(char mot, Noeud * courant, bool terminal);
     int chargerDict(std::string chemin);
 };
+
+#endif
