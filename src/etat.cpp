@@ -61,7 +61,10 @@ void Etat::appliquer_etat(Board &board)
             int offset = plus_passe ?
                             (i - pos) :
                             (-i);
-            board(spot_initial.y, spot_initial.x + offset).letter = lettres_jouees[i];
+            if(sens_vertical)
+                board(spot_initial.y + offset, spot_initial.x).letter = lettres_jouees[i];
+            else
+                board(spot_initial.y, spot_initial.x + offset).letter = lettres_jouees[i];
         }
     }
 }

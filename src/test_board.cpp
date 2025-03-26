@@ -102,7 +102,11 @@ int main() {
     etat_init.lettres_restantes = j.chevalet;
     etat_init.noeud_courant = g.racine;
 
+    Etat etat_init_vertical = etat_init;
+    etat_init_vertical.sens_vertical = true;
+
     pile_etat.push_back(etat_init);
+    pile_etat.push_back(etat_init_vertical);
 
     Spot sp;
     Etat etat_courant;
@@ -163,10 +167,7 @@ int main() {
         }
     }
     
-
-  }
- int n = 14;
-  
+  }  
 
   Etat meilleur_etat;
   
