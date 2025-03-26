@@ -116,14 +116,14 @@ int main() {
     nouvel_etat = etat_courant;
     sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
 
-    if(etat_courant.est_terminal())
+    if(etat_courant.est_terminal() && sp.letter == 0)
     {
       etats_finaux.push_back(etat_courant);
     }
 
     if(sp.letter != 0)
     {
-      noeud_tmp_gaddag = g.recherche_char(sp.letter, nouvel_etat.noeud_courant);
+      noeud_tmp_gaddag = g.recherche_char(sp.letter, etat_courant.noeud_courant);
       if(noeud_tmp_gaddag)
       {
         nouvel_etat.lettres_jouees.push_back(sp.letter);
@@ -135,19 +135,20 @@ int main() {
     }
     else
     {
-      noeud_tmp_gaddag = g.recherche_char('+', nouvel_etat.noeud_courant);
+      noeud_tmp_gaddag = g.recherche_char('+', etat_courant.noeud_courant);
       if(noeud_tmp_gaddag)
       {
         nouvel_etat.lettres_jouees.push_back('+');
         nouvel_etat.noeud_courant = noeud_tmp_gaddag;
         nouvel_etat.case_jouee = nouvel_etat.spot_initial;
         nouvel_etat.invert = true;
+        nouvel_etat.avance();
         pile_etat.push_back(nouvel_etat);
         nouvel_etat = etat_courant;
       }
       for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
       {
-        noeud_tmp_gaddag = g.recherche_char(etat_courant.lettres_restantes[i].caractere, nouvel_etat.noeud_courant);
+        noeud_tmp_gaddag = g.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
         if(noeud_tmp_gaddag)
         {
           nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
@@ -170,6 +171,7 @@ int main() {
     {
       std::cout << etats_finaux[i].lettres_jouees[j];
     }
+    std::cout << " : "  << etats_finaux[i].points << std::endl;
     if(meilleur_etat.points < etats_finaux[i].points)
       meilleur_etat = etats_finaux[i];
   }
