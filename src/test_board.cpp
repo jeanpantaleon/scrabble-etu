@@ -8,6 +8,60 @@
 #include <iostream>
 #include <sstream>
 
+bool position_correcte(Board board, Gaddag gaddag, Position position, bool sens_vertical)
+{
+	Position position_actuelle = position;
+	Noeud* noeud_actuel = gaddag.racine;
+  bool plus_passe = false;
+  bool trouve = false;
+  bool fini = false;
+  std::cout << position.x << std::endl;
+  std::cout << position.y << std::endl;
+  std::cout << board(position.x, position.y).letter << std::endl;
+  
+	Noeud* prochain_noeud;
+
+  while(!fini) {
+    Spot sp = board(position_actuelle.y, position_actuelle.x);
+    if(sp.letter == 0)
+    {
+      if(plus_passe) {
+        if(noeud_actuel->terminal){
+          trouve = true;
+        }
+        fini = true;
+      } else {
+        prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
+        if(prochain_noeud)
+        {
+          noeud_actuel = prochain_noeud;
+          position_actuelle = position;
+          plus_passe = true;
+          position_actuelle.x++;
+        }
+      }
+    } else {
+        prochain_noeud = gaddag.recherche_char(sp.letter, noeud_actuel);
+        if(prochain_noeud)
+        {
+          if(plus_passe) {
+            position_actuelle.x++;
+          } else {
+            position_actuelle.x--;
+          }
+          noeud_actuel = prochain_noeud;
+        } else {
+          fini = true;
+        }
+    }
+    // std::cout << "ça trourne" << std::endl;
+  }
+  return trouve;
+	/**
+	 * Reprends la grande boucle avec juste l'étape de "rajouter les états selon les lettres à jouer" en moins
+	 */
+}
+
 int main() {
   Board b ;
   points p;
@@ -68,22 +122,28 @@ int main() {
 
   printf("Spots chargés : %d\n", (int) spots_valides.size());
 
-  Gaddag g = Gaddag();
-  g.chargerDict("./data/dico.txt");
+  Gaddag gaddag = Gaddag();
+  gaddag.chargerDict("./data/dico.txt");
 
   printf("Dictionnaire chargé.\n");
 
   printf("Création du sac de lettre\n");
-  SacDeLettres s = SacDeLettres();
+  SacDeLettres sac_de_lettres = SacDeLettres();
 
   printf("Création du joueur.\n");
-  Joueur j = Joueur();
-  j.piocher(s);
+  Joueur joueur = Joueur();
+  joueur.piocher(sac_de_lettres);
+
+  Spot* s_test = &b(8, 8);
+  s_test->letter = 'U';
+  Position p_test(8,8);
+  std::cout <<  position_correcte(b, gaddag, p_test, false) << std::endl;
+
 
   printf("Le joueur a les lettres : ");
 
-  for(int i = 0; i < j.chevalet.size(); i++) {
-    Noeud * prochain_noeud = g.recherche_char(j.chevalet[i].caractere, g.racine);
+  for(int i = 0; i < joueur.chevalet.size(); i++) {
+    Noeud * prochain_noeud = gaddag.recherche_char(joueur.chevalet[i].caractere, gaddag.racine);
     if(prochain_noeud == nullptr) continue;
     std::cout << &(prochain_noeud)->valeur << " ";
   }
@@ -99,8 +159,8 @@ int main() {
     etat_init.case_jouee = spot_valide;
     etat_init.spot_initial = etat_init.case_jouee;
     etat_init.lettres_jouees = {};
-    etat_init.lettres_restantes = j.chevalet;
-    etat_init.noeud_courant = g.racine;
+    etat_init.lettres_restantes = joueur.chevalet;
+    etat_init.noeud_courant = gaddag.racine;
 
     Etat etat_init_vertical = etat_init;
     etat_init_vertical.sens_vertical = true;
@@ -127,7 +187,7 @@ int main() {
 
         if(sp.letter != 0)
         {
-        noeud_tmp_gaddag = g.recherche_char(sp.letter, etat_courant.noeud_courant);
+        noeud_tmp_gaddag = gaddag.recherche_char(sp.letter, etat_courant.noeud_courant);
         if(noeud_tmp_gaddag)
         {
             nouvel_etat.lettres_jouees.push_back(sp.letter);
@@ -139,7 +199,7 @@ int main() {
         }
         else
         {
-        noeud_tmp_gaddag = g.recherche_char('+', etat_courant.noeud_courant);
+        noeud_tmp_gaddag = gaddag.recherche_char('+', etat_courant.noeud_courant);
         if(noeud_tmp_gaddag)
         {
             nouvel_etat.lettres_jouees.push_back('+');
@@ -152,7 +212,7 @@ int main() {
         }
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
         {
-            noeud_tmp_gaddag = g.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+            noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
             if(noeud_tmp_gaddag)
             {
             nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);

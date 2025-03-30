@@ -22,3 +22,15 @@ void Joueur::piocher(SacDeLettres& sac)
         chevalet.push_back(sac.prendreLettre());
     }
 }
+
+void Joueur::jouer(Board &board, Gaddag gaddag)
+{
+    printf("Recherche du coup...");
+
+    printf("Le joueur a les lettres : ");
+}
+
+Etat trouver_meilleur_coup(Board &board, Gaddag gaddag, std::vector<Position> spots)
+{
+    
+}

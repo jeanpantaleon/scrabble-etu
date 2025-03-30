@@ -5,6 +5,9 @@
 
 #include "lettre.hpp"
 #include "sac_lettres.hpp"
+#include "board.hpp"
+#include "gaddag.hpp"
+#include "etat.hpp"
 
 class Joueur
 {
@@ -18,6 +21,7 @@ public:
     Joueur(int taille_chevalet);
     ~Joueur();
     void piocher(SacDeLettres& sac);
+    void jouer(Board &board, Gaddag gaddag);
 };
 
 #endif
