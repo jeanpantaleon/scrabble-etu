@@ -203,15 +203,10 @@ int main() {
           nouvel_etat = etat_courant.create_nouvel_etat('+', gaddag);
           if(nouvel_etat)
             pile_etat.push_back(nouvel_etat);
-          
-          for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-          {
-            nouvel_etat = etat_courant;
-        }
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
         {
             if(etat_courant.lettres_restantes[i].caractere == '?') {
-              for(char c = 'A'; c <= 'Z'; i++) {
+              for(char c = 'A'; c <= 'Z'; c++) {
                 noeud_tmp_gaddag = gaddag.recherche_char(c, etat_courant.noeud_courant);
                 if(noeud_tmp_gaddag)
                 {
