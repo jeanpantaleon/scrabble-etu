@@ -2,7 +2,7 @@
 #define _ETAT_HPP_
 
 #include <vector>
-#include "joueur.hpp"
+#include "gaddag.hpp"
 #include "noeud.hpp"
 #include "position.hpp"
 #include "board.hpp"
@@ -36,8 +36,8 @@ struct Etat
     bool est_terminal() const;
     void appliquer_etat(Board &board);
     void afficher_coup();
-    void update(char caractere, Noeud * position_gaddag, int mult = 1);
-    Etat create_nouvel_etat(char caractere, const Gaddag &gaddag, const Board &b) const;
+    void update(Lettre lettre, Noeud * position_gaddag, int mult = 1);
+    Etat create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &b) const;
     Etat create_nouvel_etat(const Gaddag &gaddag, const Board &b) const;
     operator bool();
     // void operator= (const Etat &e2);

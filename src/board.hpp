@@ -23,7 +23,7 @@ struct Board {
   //spots are public, and can therefore also be accessed b index
   Spot spots[225] ;
 
-  std::vector<Position> list_Spots();
+  std::vector<Position> list_Spots() const;
 } ;
 
 //board display on the console

@@ -250,7 +250,7 @@ std::ostream& operator<<(std::ostream& out, const Board& b) {
 }
 
 
-std::vector<Position> Board::list_Spots()
+std::vector<Position> Board::list_Spots() const
 {
   std::vector<Position> spots_valides;
   

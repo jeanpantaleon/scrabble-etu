@@ -4,6 +4,7 @@
 #include "etat.hpp"
 #include "position.hpp"
 #include "points.hpp"
+#include "joueur.hpp"
 
 #include <iostream>
 #include <sstream>

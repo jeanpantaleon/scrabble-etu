@@ -90,38 +90,39 @@ void Etat::afficher_coup()
     printf(" et vaut %d points\n", points);
 }
 
-void Etat::update(char caractere, Noeud * position_gaddag, int mult)
+void Etat::update(Lettre lettre, Noeud * position_gaddag, int mult)
 {
     Points p;
-    lettres_jouees.push_back(caractere);
+    lettres_jouees.push_back(lettre.caractere);
     noeud_courant = position_gaddag;
-    if(caractere == '+')
+    if(lettre.caractere == '+')
     {
         invert = true;
         case_jouee = spot_initial;
     }
     else
-        points += (p.charToLettre(caractere).points * mult);
+        points += (lettre.points * mult);
     avance();
 }
 
-Etat Etat::create_nouvel_etat(char caractere, const Gaddag &gaddag, const Board &b) const
+Etat Etat::create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &b) const
 {
     Noeud * noeud_tmp_gaddag;
     Etat nouvel_etat;
     Spot sp = b(this->case_jouee.y, this->case_jouee.x);
-    noeud_tmp_gaddag = gaddag.recherche_char(caractere, this->noeud_courant);
+    noeud_tmp_gaddag = gaddag.recherche_char(lettre.caractere, this->noeud_courant);
     if(noeud_tmp_gaddag)
     {
         nouvel_etat = *this;
-        nouvel_etat.update(caractere, noeud_tmp_gaddag, sp.bonus.letter_factor);
+        nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor);
     }
     return nouvel_etat;
 }
 
 Etat Etat::create_nouvel_etat(const Gaddag &gaddag, const Board &b) const
 {
-    return create_nouvel_etat(b(this->case_jouee.y, this->case_jouee.x).letter, gaddag, b);
+    Points p;
+    return create_nouvel_etat(p.charToLettre(b(this->case_jouee.y, this->case_jouee.x).letter), gaddag, b);
 }
 
 Etat::operator bool()

@@ -22,6 +22,7 @@ public:
     ~Joueur();
     void piocher(SacDeLettres& sac);
     void jouer(Board &board, Gaddag gaddag);
+    Etat trouver_meilleur_coup(Board &board, Gaddag gaddag);
 };
 
 #endif

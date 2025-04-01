@@ -4,82 +4,17 @@
 #include "etat.hpp"
 #include "position.hpp"
 #include "points.hpp"
+#include "joueur.hpp"
 
 #include <iostream>
 #include <sstream>
 
-/**
- * @brief Vérifie si un lettre à une position forme bien un mot
- * @param board Le board sur lequel on vérifie
- * @param gaddag Le gaddag depuis lequel on va vérifier les noeuds
- * @param position La position qu'on veut vérifier
- * @param lettre La lettre qu'on veut poser à vérifier
- * @param sens Sur quel sens on va vérifier
- * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
- */
-bool position_correcte(Board board, Gaddag gaddag, Position position, char lettre, orientation sens)
-{
-	Position position_actuelle = position;
-	Noeud* noeud_actuel = gaddag.racine;
-  bool plus_passe = false;
-  bool trouve = false;
-  bool fini = false;
-  
-	Noeud* prochain_noeud;
-
-  int compte = 0;
-
-  char lettre_actuelle = lettre;
-
-  while(!fini) {
-    if(lettre_actuelle == 0)
-    {
-      if(plus_passe) {
-        if(noeud_actuel->terminal || compte == 1){
-          trouve = true;
-        }
-        fini = true;
-      } else {
-        prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
-        if(prochain_noeud)
-        {
-          noeud_actuel = prochain_noeud;
-          position_actuelle = position;
-          plus_passe = true;
-          sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
-        } else {
-          fini = true;
-        }
-      }
-    } else {
-        prochain_noeud = gaddag.recherche_char(lettre_actuelle, noeud_actuel);
-        if(prochain_noeud)
-        {
-          if(plus_passe) {
-            sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
-          } else {
-            sens == vertical ? position_actuelle.y-- : position_actuelle.x--;
-          }
-          compte++;
-          noeud_actuel = prochain_noeud;
-        } else {
-          fini = true;
-        }
-    }
-
-    lettre_actuelle = board(position_actuelle.y, position_actuelle.x).letter;
-  }
-  return trouve;
-	/**
-	 * Reprends la grande boucle avec juste l'étape de "rajouter les états selon les lettres à jouer" en moins
-	 */
-}
 
 int main() {
-  Board b ;
+  Board board ;
   Points p;
 
-  std::cout << b << std::endl ;
+  std::cout << board << std::endl ;
 
   std::stringstream ss ;
   ss << "..............." << std::endl ;
@@ -98,13 +33,13 @@ int main() {
   ss << "..............." << std::endl ;
   ss << "..............." << std::endl ;
 
-  b.load(ss) ;
+  board.load(ss) ;
 
-  std::cout << b << std::endl ;
+  std::cout << board << std::endl ;
 
   printf("Chargement de tous les spots valables pour être étudiés\n");
 
-  std::vector<Position> spots_valides = b.list_Spots();
+  std::vector<Position> spots_valides = board.list_Spots();
 
 
   printf("Spots chargés : %d\n", (int) spots_valides.size());
@@ -120,6 +55,7 @@ int main() {
   printf("Création du joueur.\n");
   Joueur joueur = Joueur();
   joueur.piocher(sac_de_lettres);
+  joueur.chevalet[1] = Lettre('?',0);
 
   printf("Le joueur a les lettres : ");
 
@@ -130,109 +66,102 @@ int main() {
   }
   std::cout << std::endl;
 
-  std::vector<Etat> etats_finaux = {};
+  // std::vector<Etat> etats_finaux = {};
 
-  for (Position spot_valide : spots_valides) {
+  // for (Position spot_valide : spots_valides) {
 
-    std::vector<Etat> pile_etat = {};
+  //   std::vector<Etat> pile_etat = {};
     
-    Etat etat_init;
-    etat_init.case_jouee = spot_valide;
-    etat_init.spot_initial = etat_init.case_jouee;
-    etat_init.lettres_jouees = {};
-    etat_init.lettres_restantes = joueur.chevalet;
-    etat_init.noeud_courant = gaddag.racine;
+  //   Etat etat_init;
+  //   etat_init.case_jouee = spot_valide;
+  //   etat_init.spot_initial = etat_init.case_jouee;
+  //   etat_init.lettres_jouees = {};
+  //   etat_init.lettres_restantes = joueur.chevalet;
+  //   etat_init.noeud_courant = gaddag.racine;
 
-    Etat etat_init_vertical = etat_init;
-    etat_init_vertical.sens = vertical;
+  //   Etat etat_init_vertical = etat_init;
+  //   etat_init_vertical.sens = vertical;
 
-    pile_etat.push_back(etat_init);
-    pile_etat.push_back(etat_init_vertical);
+  //   pile_etat.push_back(etat_init);
+  //   pile_etat.push_back(etat_init_vertical);
 
-    Etat etat_courant;
-    Etat nouvel_etat;
+  //   Etat etat_courant;
+  //   Etat nouvel_etat;
 
-    while (pile_etat.size() > 0)
-    {
-      etat_courant = pile_etat.back();
-      pile_etat.pop_back();
+  //   while (pile_etat.size() > 0)
+  //   {
+  //     etat_courant = pile_etat.back();
+  //     pile_etat.pop_back();
 
-      if(b(etat_courant.case_jouee.y, etat_courant.case_jouee.x).letter != 0)
-      {
-        nouvel_etat = etat_courant.create_nouvel_etat(gaddag, b);
-        if(nouvel_etat)
-          pile_etat.push_back(nouvel_etat);
-      }
-      else
-      {
-        nouvel_etat = etat_courant.create_nouvel_etat('+', gaddag, b);
-        if(nouvel_etat)
-        {
-          pile_etat.push_back(nouvel_etat);
-          if(nouvel_etat.est_terminal())
-            etats_finaux.push_back(nouvel_etat);
-        }
+  //     if(board(etat_courant.case_jouee.y, etat_courant.case_jouee.x).letter != 0)
+  //     {
+  //       nouvel_etat = etat_courant.create_nouvel_etat(gaddag, board);
+  //       if(nouvel_etat)
+  //         pile_etat.push_back(nouvel_etat);
+  //     }
+  //     else
+  //     {
+  //       nouvel_etat = etat_courant.create_nouvel_etat(Lettre('+', 0), gaddag, board);
+  //       if(nouvel_etat)
+  //       {
+  //         pile_etat.push_back(nouvel_etat);
+  //         if(nouvel_etat.est_terminal())
+  //           etats_finaux.push_back(nouvel_etat);
+  //       }
         
-        for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-        {
-            if(etat_courant.lettres_restantes[i].caractere == '?') {
-              for(char c = 'A'; c <= 'Z'; c++) {
-                noeud_tmp_gaddag = gaddag.recherche_char(c, etat_courant.noeud_courant);
-                if(noeud_tmp_gaddag)
-                {
-                  nouvel_etat.lettres_jouees.push_back(c);
-                  nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-                  nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
-                  nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-                  nouvel_etat.avance();
-                  if(position_correcte(b, gaddag, etat_courant.case_jouee, c, !etat_courant.sens))
-                    pile_etat.push_back(nouvel_etat);
-                  nouvel_etat = etat_courant;
-                }
-              }
-            } else {
-              noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-              if(noeud_tmp_gaddag)
-              {
-                nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
-                nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-                nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
-                nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-                nouvel_etat.avance();
-                if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
-                  pile_etat.push_back(nouvel_etat);
-                nouvel_etat = etat_courant;
-              }
-            }
-          nouvel_etat = etat_courant.create_nouvel_etat(etat_courant.lettres_restantes[i].caractere, gaddag, b);
-          if(nouvel_etat)
-          {
-            nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-            if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
-            {
-              pile_etat.push_back(nouvel_etat);
-              if(nouvel_etat.est_terminal())
-                etats_finaux.push_back(nouvel_etat);
-            }
-          }
-        }
-      }
-    }
-  }  
+  //       for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
+  //       {
+  //         if(etat_courant.lettres_restantes[i].caractere == '?') 
+  //         {
+  //           for(char c = 'A'; c <= 'Z'; c++) 
+  //           {
+  //             nouvel_etat = etat_courant.create_nouvel_etat(Lettre(c, 0), gaddag, board);
+  //             if(nouvel_etat)
+  //             {
+  //               nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+  //               if(position_correcte(board, gaddag, etat_courant.case_jouee, c, !etat_courant.sens))
+  //               {
+  //                 pile_etat.push_back(nouvel_etat);
+  //                 if(nouvel_etat.est_terminal())
+  //                   etats_finaux.push_back(nouvel_etat);
+  //               }
+  //             }
+  //           }
+  //         } 
+  //         else 
+  //         {
+  //           nouvel_etat = etat_courant.create_nouvel_etat(etat_courant.lettres_restantes[i], gaddag, board);
+  //           if(nouvel_etat)
+  //           {
+  //             nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+  //             if(position_correcte(board, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
+  //             {
+  //               pile_etat.push_back(nouvel_etat);
+  //               if(nouvel_etat.est_terminal())
+  //                 etats_finaux.push_back(nouvel_etat);
+  //             }
+  //           }
+  //         }
+  //       }
+  //     }
+  //   }  
+  // }
 
-  Etat meilleur_etat;
+  // Etat meilleur_etat;
   
-  for(int i = 0; i < etats_finaux.size(); i++)
-  {
-    if(meilleur_etat.points < etats_finaux[i].points)
-      meilleur_etat = etats_finaux[i];
-  }
+  // for(int i = 0; i < etats_finaux.size(); i++)
+  // {
+  //   if(meilleur_etat.points < etats_finaux[i].points)
+  //     meilleur_etat = etats_finaux[i];
+  // }
+
+  Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
 
   meilleur_etat.afficher_coup();
 
-  meilleur_etat.appliquer_etat(b);
+  meilleur_etat.appliquer_etat(board);
 
-  std::cout << b << std::endl;
+  std::cout << board << std::endl;
 
   return 0;
 }
