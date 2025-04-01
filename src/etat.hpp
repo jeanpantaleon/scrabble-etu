@@ -7,6 +7,15 @@
 #include "position.hpp"
 #include "board.hpp"
 
+enum orientation { vertical = true, horizontal = false };
+
+inline orientation operator!(orientation o2) {
+    if(o2 == vertical)
+        return horizontal;
+    else
+        return vertical;
+}
+
 struct Etat
 {
     Position case_jouee;
@@ -14,13 +23,13 @@ struct Etat
     std::vector<char> lettres_jouees;
     std::vector<Lettre> lettres_restantes;
     Noeud * noeud_courant;
-    bool sens_vertical;
+    orientation sens;
     bool invert;
     int points;
     int mult;
 
     Etat();
-    Etat(bool _vertical);
+    Etat(orientation sens);
 
     void avance();
     bool est_terminal();
