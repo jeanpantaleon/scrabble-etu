@@ -194,23 +194,18 @@ int main() {
 
         if(sp.letter != 0)
         {
-        noeud_tmp_gaddag = gaddag.recherche_char(sp.letter, etat_courant.noeud_courant);
-        if(noeud_tmp_gaddag)
-        {
-            nouvel_etat.lettres_jouees.push_back(sp.letter);
-            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-            nouvel_etat.avance();
-            nouvel_etat.points += p.charToLettre(sp.letter).points;
+          nouvel_etat = etat_courant.create_nouvel_etat(sp.letter, gaddag);
+          if(nouvel_etat)
             pile_etat.push_back(nouvel_etat);
-        }
         }
         else
         {
-        noeud_tmp_gaddag = gaddag.recherche_char('+', etat_courant.noeud_courant);
-        if(noeud_tmp_gaddag)
-        {
-            nouvel_etat.update('+', noeud_tmp_gaddag);
+          nouvel_etat = etat_courant.create_nouvel_etat('+', gaddag);
+          if(nouvel_etat)
             pile_etat.push_back(nouvel_etat);
+          
+          for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
+          {
             nouvel_etat = etat_courant;
         }
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
