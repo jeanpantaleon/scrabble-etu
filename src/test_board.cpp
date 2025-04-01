@@ -77,7 +77,7 @@ bool position_correcte(Board board, Gaddag gaddag, Position position, char lettr
 
 int main() {
   Board b ;
-  points p;
+  Points p;
 
   std::cout << b << std::endl ;
 
@@ -182,10 +182,10 @@ int main() {
 
     while (pile_etat.size() > 0)
     {
-        etat_courant = pile_etat.back();
-        pile_etat.pop_back();
-        nouvel_etat = etat_courant;
-        sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
+      etat_courant = pile_etat.back();
+      pile_etat.pop_back();
+      nouvel_etat = etat_courant;
+      sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
 
         if(etat_courant.est_terminal() && sp.letter == 0)
         {
@@ -209,11 +209,7 @@ int main() {
         noeud_tmp_gaddag = gaddag.recherche_char('+', etat_courant.noeud_courant);
         if(noeud_tmp_gaddag)
         {
-            nouvel_etat.lettres_jouees.push_back('+');
-            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-            nouvel_etat.case_jouee = nouvel_etat.spot_initial;
-            nouvel_etat.invert = true;
-            nouvel_etat.avance();
+            nouvel_etat.update('+', noeud_tmp_gaddag);
             pile_etat.push_back(nouvel_etat);
             nouvel_etat = etat_courant;
         }
@@ -232,9 +228,8 @@ int main() {
               nouvel_etat = etat_courant;
             }
         }
-        }
+      }
     }
-    
   }  
 
   Etat meilleur_etat;

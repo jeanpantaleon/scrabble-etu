@@ -4,11 +4,11 @@
 #include <vector>
 #include "lettre.hpp"
 
-struct points
+struct Points
 {
     std::vector<Lettre> lettre_point;
 
-    points()
+    Points()
     {
         lettre_point.push_back(Lettre('A',1));
         lettre_point.push_back(Lettre('B',3));
