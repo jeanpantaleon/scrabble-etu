@@ -104,33 +104,7 @@ int main() {
 
   printf("Chargement de tous les spots valables pour être étudiés\n");
 
-  std::vector<Position> spots_valides;
-
-  for (int y = 0; y < 15; y++)
-  {
-    for (int x = 0; x < 15; x++)
-    {
-      if(b(y, x).letter == 0)
-      {
-        if(b(y, x + 1).letter != 0 && x < 14)
-        {
-          spots_valides.push_back(Position(x,y));
-        }
-        else if(b(y, x - 1).letter != 0 && x > 0)
-        {
-          spots_valides.push_back(Position(x,y));
-        }
-        else if(b(y + 1, x).letter != 0 && y < 14)
-        {
-          spots_valides.push_back(Position(x,y));
-        }
-        else if(b(y - 1, x).letter != 0 && y > 0)
-        {
-          spots_valides.push_back(Position(x,y));
-        }
-      }
-    }
-  }
+  std::vector<Position> spots_valides = b.list_Spots();
 
 
   printf("Spots chargés : %d\n", (int) spots_valides.size());
@@ -175,53 +149,43 @@ int main() {
     pile_etat.push_back(etat_init);
     pile_etat.push_back(etat_init_vertical);
 
-    Spot sp;
     Etat etat_courant;
     Etat nouvel_etat;
-    Noeud * noeud_tmp_gaddag;
 
     while (pile_etat.size() > 0)
     {
       etat_courant = pile_etat.back();
       pile_etat.pop_back();
-      nouvel_etat = etat_courant;
-      sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
 
-        if(etat_courant.est_terminal() && sp.letter == 0)
+      if(b(etat_courant.case_jouee.y, etat_courant.case_jouee.x).letter != 0)
+      {
+        nouvel_etat = etat_courant.create_nouvel_etat(gaddag, b);
+        if(nouvel_etat)
+          pile_etat.push_back(nouvel_etat);
+      }
+      else
+      {
+        nouvel_etat = etat_courant.create_nouvel_etat('+', gaddag, b);
+        if(nouvel_etat)
         {
-          etats_finaux.push_back(etat_courant);
+          pile_etat.push_back(nouvel_etat);
+          if(nouvel_etat.est_terminal())
+            etats_finaux.push_back(nouvel_etat);
         }
-
-        if(sp.letter != 0)
-        {
-          nouvel_etat = etat_courant.create_nouvel_etat(sp.letter, gaddag);
-          if(nouvel_etat)
-            pile_etat.push_back(nouvel_etat);
-        }
-        else
-        {
-          nouvel_etat = etat_courant.create_nouvel_etat('+', gaddag);
-          if(nouvel_etat)
-            pile_etat.push_back(nouvel_etat);
-          
-          for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-          {
-            nouvel_etat = etat_courant;
-        }
+        
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
         {
-            noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-            if(noeud_tmp_gaddag)
+          nouvel_etat = etat_courant.create_nouvel_etat(etat_courant.lettres_restantes[i].caractere, gaddag, b);
+          if(nouvel_etat)
+          {
+            nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+            if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
             {
-              nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
-              nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-              nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
-              nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-              nouvel_etat.avance();
-              if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
-                pile_etat.push_back(nouvel_etat);
-              nouvel_etat = etat_courant;
+              pile_etat.push_back(nouvel_etat);
+              if(nouvel_etat.est_terminal())
+                etats_finaux.push_back(nouvel_etat);
             }
+          }
         }
       }
     }

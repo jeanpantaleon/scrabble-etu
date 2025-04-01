@@ -105,17 +105,23 @@ void Etat::update(char caractere, Noeud * position_gaddag, int mult)
     avance();
 }
 
-Etat Etat::create_nouvel_etat(char caractere, const Gaddag &gaddag) const
+Etat Etat::create_nouvel_etat(char caractere, const Gaddag &gaddag, const Board &b) const
 {
     Noeud * noeud_tmp_gaddag;
     Etat nouvel_etat;
+    Spot sp = b(this->case_jouee.y, this->case_jouee.x);
     noeud_tmp_gaddag = gaddag.recherche_char(caractere, this->noeud_courant);
     if(noeud_tmp_gaddag)
     {
         nouvel_etat = *this;
-        nouvel_etat.update(caractere, noeud_tmp_gaddag);
+        nouvel_etat.update(caractere, noeud_tmp_gaddag, sp.bonus.letter_factor);
     }
     return nouvel_etat;
+}
+
+Etat Etat::create_nouvel_etat(const Gaddag &gaddag, const Board &b) const
+{
+    return create_nouvel_etat(b(this->case_jouee.y, this->case_jouee.x).letter, gaddag, b);
 }
 
 Etat::operator bool()

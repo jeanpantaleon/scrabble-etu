@@ -1,6 +1,8 @@
 #pragma once
 
 #include "spot.hpp"
+#include "position.hpp"
+#include <vector>
 
 #include <iostream>
 
@@ -20,6 +22,8 @@ struct Board {
 
   //spots are public, and can therefore also be accessed b index
   Spot spots[225] ;
+
+  std::vector<Position> list_Spots();
 } ;
 
 //board display on the console

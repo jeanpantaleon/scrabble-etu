@@ -249,3 +249,37 @@ std::ostream& operator<<(std::ostream& out, const Board& b) {
   return out ;
 }
 
+
+std::vector<Position> Board::list_Spots()
+{
+  std::vector<Position> spots_valides;
+  
+  for (int y = 0; y < 15; y++)
+  {
+    for (int x = 0; x < 15; x++)
+    {
+      if((*this)(y, x).letter == 0)
+      {
+        if((*this)(y, x + 1).letter != 0 && x < 14)
+        {
+          spots_valides.push_back(Position(x,y));
+        }
+        else if((*this)(y, x - 1).letter != 0 && x > 0)
+        {
+          spots_valides.push_back(Position(x,y));
+        }
+        else if((*this)(y + 1, x).letter != 0 && y < 14)
+        {
+          spots_valides.push_back(Position(x,y));
+        }
+        else if((*this)(y - 1, x).letter != 0 && y > 0)
+        {
+          spots_valides.push_back(Position(x,y));
+        }
+      }
+    }
+  }
+  
+  return spots_valides;
+}
+
