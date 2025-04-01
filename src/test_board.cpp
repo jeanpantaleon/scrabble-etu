@@ -54,8 +54,7 @@ int main() {
 
   printf("Création du joueur.\n");
   Joueur joueur = Joueur();
-  joueur.piocher(sac_de_lettres);
-  joueur.chevalet[1] = Lettre('?',0);
+  /* joueur.piocher(sac_de_lettres);
 
   printf("Le joueur a les lettres : ");
 
@@ -64,7 +63,7 @@ int main() {
     if(prochain_noeud == nullptr) continue;
     std::cout << &(prochain_noeud)->valeur << " ";
   }
-  std::cout << std::endl;
+  std::cout << std::endl; */
 
   // std::vector<Etat> etats_finaux = {};
 
@@ -155,7 +154,7 @@ int main() {
   //     meilleur_etat = etats_finaux[i];
   // }
 
-  Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
+  /* Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
 
   meilleur_etat.afficher_coup();
   meilleur_etat.appliquer_etat(board);
@@ -173,7 +172,15 @@ int main() {
   joueur.piocher(sac_de_lettres);
 
 
-  std::cout << board << std::endl;
+  std::cout << board << std::endl; */
+
+  while(sac_de_lettres.sac.size() > 0) {
+    joueur.piocher(sac_de_lettres);
+    Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
+    meilleur_etat.afficher_coup();
+    meilleur_etat.appliquer_etat(board);
+    // std::cout << board << std::endl;
+  }
 
   return 0;
 }
