@@ -38,7 +38,7 @@ void Etat::avance()
     }
 }
 
-bool Etat::est_terminal()
+bool Etat::est_terminal() const
 {
     return noeud_courant->terminal;
 }
@@ -80,4 +80,42 @@ void Etat::afficher_coup()
     }
 
     printf(" et vaut %d points\n", points);
+}
+
+void Etat::update(char caractere, Noeud * position_gaddag, int mult)
+{
+    Points p;
+    lettres_jouees.push_back(caractere);
+    noeud_courant = position_gaddag;
+    if(caractere == '+')
+    {
+        invert = true;
+        case_jouee = spot_initial;
+    }
+    else
+        points += (p.charToLettre(caractere).points * mult);
+    avance();
+}
+
+Etat Etat::create_nouvel_etat(char caractere ,const Board &b, const Gaddag &gaddag)
+{
+    Noeud * noeud_tmp_gaddag;
+    Spot sp = b(this->case_jouee.y, this->case_jouee.x);
+    noeud_tmp_gaddag = gaddag.recherche_char(caractere, this->noeud_courant);
+    if(noeud_tmp_gaddag)
+    {
+        Etat nouvel_etat = this;
+        nouvel_etat.update(caractere, noeud_tmp_gaddag);
+        return nouvel_etat;
+    }
+    return Etat();
+}
+
+Etat::operator bool()
+{
+    if(noeud_courant = nullptr)
+    {
+        return true;
+    }
+    return false;
 }

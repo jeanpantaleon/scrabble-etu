@@ -64,7 +64,7 @@ bool position_correcte(Board board, Gaddag gaddag, Position position, bool sens_
 
 int main() {
   Board b ;
-  points p;
+  Points p;
 
   std::cout << b << std::endl ;
 
@@ -134,10 +134,10 @@ int main() {
   Joueur joueur = Joueur();
   joueur.piocher(sac_de_lettres);
 
-  Spot* s_test = &b(8, 8);
-  s_test->letter = 'U';
-  Position p_test(8,8);
-  std::cout <<  position_correcte(b, gaddag, p_test, false) << std::endl;
+  // Spot* s_test = &b(8, 8);
+  // s_test->letter = 'U';
+  // Position p_test(8,8);
+  // std::cout <<  position_correcte(b, gaddag, p_test, false) << std::endl;
 
 
   printf("Le joueur a les lettres : ");
@@ -175,58 +175,45 @@ int main() {
 
     while (pile_etat.size() > 0)
     {
-        etat_courant = pile_etat.back();
-        pile_etat.pop_back();
-        nouvel_etat = etat_courant;
-        sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
+      etat_courant = pile_etat.back();
+      pile_etat.pop_back();
+      nouvel_etat = etat_courant;
+      sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
 
-        if(etat_courant.est_terminal() && sp.letter == 0)
-        {
+      if(etat_courant.est_terminal() && sp.letter == 0)
+      {
         etats_finaux.push_back(etat_courant);
-        }
+      }
 
-        if(sp.letter != 0)
-        {
-        noeud_tmp_gaddag = gaddag.recherche_char(sp.letter, etat_courant.noeud_courant);
-        if(noeud_tmp_gaddag)
-        {
-            nouvel_etat.lettres_jouees.push_back(sp.letter);
-            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-            nouvel_etat.avance();
-            nouvel_etat.points += sp.bonus.apply_letter(p.charToLettre(sp.letter).points);
-            pile_etat.push_back(nouvel_etat);
-        }
-        }
-        else
-        {
+      if(sp.letter != 0)
+      {
+        nouvel_etat = etat_courant.create_nouvel_etat(sp.letter, b, gaddag);
+        if(nouvel_etat)
+          pile_etat.push_back(nouvel_etat);
+        nouvel_etat = etat_courant;
+      }
+      else
+      {
         noeud_tmp_gaddag = gaddag.recherche_char('+', etat_courant.noeud_courant);
         if(noeud_tmp_gaddag)
         {
-            nouvel_etat.lettres_jouees.push_back('+');
-            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-            nouvel_etat.case_jouee = nouvel_etat.spot_initial;
-            nouvel_etat.invert = true;
-            nouvel_etat.avance();
+            nouvel_etat.update('+', noeud_tmp_gaddag);
             pile_etat.push_back(nouvel_etat);
             nouvel_etat = etat_courant;
         }
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
         {
-            noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-            if(noeud_tmp_gaddag)
-            {
-            nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
-            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-            nouvel_etat.avance();
-            nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
+          noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+          if(noeud_tmp_gaddag)
+          {
+            nouvel_etat.update(etat_courant.lettres_restantes[i].caractere, noeud_tmp_gaddag, sp.bonus.letter_factor);
             nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
             pile_etat.push_back(nouvel_etat);
             nouvel_etat = etat_courant;
-            }
+          }
         }
-        }
+      }
     }
-    
   }  
 
   Etat meilleur_etat;
