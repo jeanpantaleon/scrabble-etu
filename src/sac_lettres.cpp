@@ -5,6 +5,7 @@
 
 SacDeLettres::SacDeLettres()
 {
+    ajouter_lettre(Lettre('?',0),2);
     ajouter_lettre(Lettre('A',1),8);
     ajouter_lettre(Lettre('B',3),2);
     ajouter_lettre(Lettre('C',3),2);

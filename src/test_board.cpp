@@ -175,6 +175,35 @@ int main() {
         
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
         {
+            if(etat_courant.lettres_restantes[i].caractere == '?') {
+              for(char c = 'A'; c <= 'Z'; c++) {
+                noeud_tmp_gaddag = gaddag.recherche_char(c, etat_courant.noeud_courant);
+                if(noeud_tmp_gaddag)
+                {
+                  nouvel_etat.lettres_jouees.push_back(c);
+                  nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+                  nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
+                  nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+                  nouvel_etat.avance();
+                  if(position_correcte(b, gaddag, etat_courant.case_jouee, c, !etat_courant.sens))
+                    pile_etat.push_back(nouvel_etat);
+                  nouvel_etat = etat_courant;
+                }
+              }
+            } else {
+              noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+              if(noeud_tmp_gaddag)
+              {
+                nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
+                nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+                nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
+                nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+                nouvel_etat.avance();
+                if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
+                  pile_etat.push_back(nouvel_etat);
+                nouvel_etat = etat_courant;
+              }
+            }
           nouvel_etat = etat_courant.create_nouvel_etat(etat_courant.lettres_restantes[i].caractere, gaddag, b);
           if(nouvel_etat)
           {
