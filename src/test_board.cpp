@@ -14,10 +14,10 @@
  * @param gaddag Le gaddag depuis lequel on va vérifier les noeuds
  * @param position La position qu'on veut vérifier
  * @param lettre La lettre qu'on veut poser à vérifier
- * @param sens_vertical Sur quel sens on va vérifier
+ * @param sens Sur quel sens on va vérifier
  * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
  */
-bool position_correcte(Board board, Gaddag gaddag, Position position, char lettre, bool sens_vertical)
+bool position_correcte(Board board, Gaddag gaddag, Position position, char lettre, orientation sens)
 {
 	Position position_actuelle = position;
 	Noeud* noeud_actuel = gaddag.racine;
@@ -46,7 +46,7 @@ bool position_correcte(Board board, Gaddag gaddag, Position position, char lettr
           noeud_actuel = prochain_noeud;
           position_actuelle = position;
           plus_passe = true;
-          sens_vertical ? position_actuelle.y++ : position_actuelle.x++;
+          sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
         } else {
           fini = true;
         }
@@ -56,9 +56,9 @@ bool position_correcte(Board board, Gaddag gaddag, Position position, char lettr
         if(prochain_noeud)
         {
           if(plus_passe) {
-            sens_vertical ? position_actuelle.y++ : position_actuelle.x++;
+            sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
           } else {
-            sens_vertical ? position_actuelle.y-- : position_actuelle.x--;
+            sens == vertical ? position_actuelle.y-- : position_actuelle.x--;
           }
           compte++;
           noeud_actuel = prochain_noeud;
@@ -170,7 +170,7 @@ int main() {
     etat_init.noeud_courant = gaddag.racine;
 
     Etat etat_init_vertical = etat_init;
-    etat_init_vertical.sens_vertical = true;
+    etat_init_vertical.sens = vertical;
 
     pile_etat.push_back(etat_init);
     pile_etat.push_back(etat_init_vertical);
@@ -207,15 +207,22 @@ int main() {
           for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
           {
             nouvel_etat = etat_courant;
-              noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-              if(noeud_tmp_gaddag)
-              {
-                nouvel_etat.update(etat_courant.lettres_restantes[i].caractere, noeud_tmp_gaddag, sp.bonus.letter_factor);
-                nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-                if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens_vertical))
-                  pile_etat.push_back(nouvel_etat);
-              }
-          }
+        }
+        for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
+        {
+            noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+            if(noeud_tmp_gaddag)
+            {
+              nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
+              nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+              nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
+              nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+              nouvel_etat.avance();
+              if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
+                pile_etat.push_back(nouvel_etat);
+              nouvel_etat = etat_courant;
+            }
+        }
       }
     }
   }  

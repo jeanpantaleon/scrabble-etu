@@ -1,7 +1,7 @@
 #include "etat.hpp"
 
 Etat::Etat() :
-    sens_vertical(false),
+    sens(horizontal),
     invert(false),
     points(0),
     mult(1),
@@ -9,8 +9,8 @@ Etat::Etat() :
 {
 }
 
-Etat::Etat(bool _vertical) :
-    sens_vertical(_vertical),
+Etat::Etat(orientation _sens) :
+    sens(_sens),
     invert(false),
     points(0),
     mult(1),
@@ -33,21 +33,16 @@ Etat::Etat(bool _vertical) :
 
 void Etat::avance()
 {
-    if(sens_vertical & invert)
-    {
-        case_jouee.y++;
-    }
-    else if(sens_vertical & !invert)
-    {
-        case_jouee.y--;
-    }
-    else if(!sens_vertical & invert)
-    {
-        case_jouee.x++;
-    }
-    else if(!sens_vertical & !invert)
-    {
-        case_jouee.x--;
+    if(sens == vertical) {
+        if(invert)
+            case_jouee.y++;
+        else
+            case_jouee.y--;
+    } else {
+        if(invert)
+            case_jouee.x++;
+        else
+            case_jouee.x--;
     }
 }
 
@@ -74,7 +69,7 @@ void Etat::appliquer_etat(Board &board)
             int offset = plus_passe ?
                             (i - pos) :
                             (-i);
-            if(sens_vertical)
+            if(sens == vertical)
                 board(spot_initial.y + offset, spot_initial.x).letter = lettres_jouees[i];
             else
                 board(spot_initial.y, spot_initial.x + offset).letter = lettres_jouees[i];
