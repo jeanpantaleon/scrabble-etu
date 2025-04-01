@@ -28,8 +28,9 @@ struct Etat
     void appliquer_etat(Board &board);
     void afficher_coup();
     void update(char caractere, Noeud * position_gaddag, int mult = 1);
-    Etat create_nouvel_etat(char caractere ,const Board &b, const Gaddag &gaddag);
+    Etat create_nouvel_etat(char caractere, const Gaddag &gaddag) const;
     operator bool();
+    // void operator= (const Etat &e2);
 
     /* bool dansDico(const gaddag &dico, lettre lettre, Bonus b)
     {

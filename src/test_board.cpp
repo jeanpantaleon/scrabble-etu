@@ -194,40 +194,28 @@ int main() {
 
         if(sp.letter != 0)
         {
-        noeud_tmp_gaddag = gaddag.recherche_char(sp.letter, etat_courant.noeud_courant);
-        if(noeud_tmp_gaddag)
-        {
-            nouvel_etat.lettres_jouees.push_back(sp.letter);
-            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-            nouvel_etat.avance();
-            nouvel_etat.points += p.charToLettre(sp.letter).points;
+          nouvel_etat = etat_courant.create_nouvel_etat(sp.letter, gaddag);
+          if(nouvel_etat)
             pile_etat.push_back(nouvel_etat);
-        }
         }
         else
         {
-        noeud_tmp_gaddag = gaddag.recherche_char('+', etat_courant.noeud_courant);
-        if(noeud_tmp_gaddag)
-        {
-            nouvel_etat.update('+', noeud_tmp_gaddag);
+          nouvel_etat = etat_courant.create_nouvel_etat('+', gaddag);
+          if(nouvel_etat)
             pile_etat.push_back(nouvel_etat);
+          
+          for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
+          {
             nouvel_etat = etat_courant;
-        }
-        for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-        {
-            noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-            if(noeud_tmp_gaddag)
-            {
-              nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
-              nouvel_etat.noeud_courant = noeud_tmp_gaddag;
-              nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
-              nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-              nouvel_etat.avance();
-              if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens_vertical))
-                pile_etat.push_back(nouvel_etat);
-              nouvel_etat = etat_courant;
-            }
-        }
+              noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+              if(noeud_tmp_gaddag)
+              {
+                nouvel_etat.update(etat_courant.lettres_restantes[i].caractere, noeud_tmp_gaddag, sp.bonus.letter_factor);
+                nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+                if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens_vertical))
+                  pile_etat.push_back(nouvel_etat);
+              }
+          }
       }
     }
   }  

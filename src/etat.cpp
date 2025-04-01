@@ -18,6 +18,19 @@ Etat::Etat(bool _vertical) :
 {
 }
 
+// void Etat::operator= (const Etat &e2)
+// {
+//     case_jouee = e2.case_jouee;
+//     spot_initial = e2.spot_initial;
+//     lettres_jouees = e2.lettres_jouees;
+//     lettres_restantes = e2.lettres_restantes;
+//     noeud_courant = e2.noeud_courant;
+//     sens_vertical = e2.sens_vertical;
+//     invert = e2.invert;
+//     points = e2.points;
+//     mult = e2.mult;
+// }
+
 void Etat::avance()
 {
     if(sens_vertical & invert)
@@ -97,23 +110,22 @@ void Etat::update(char caractere, Noeud * position_gaddag, int mult)
     avance();
 }
 
-Etat Etat::create_nouvel_etat(char caractere ,const Board &b, const Gaddag &gaddag)
+Etat Etat::create_nouvel_etat(char caractere, const Gaddag &gaddag) const
 {
     Noeud * noeud_tmp_gaddag;
-    Spot sp = b(this->case_jouee.y, this->case_jouee.x);
+    Etat nouvel_etat;
     noeud_tmp_gaddag = gaddag.recherche_char(caractere, this->noeud_courant);
     if(noeud_tmp_gaddag)
     {
-        Etat nouvel_etat = this;
+        nouvel_etat = *this;
         nouvel_etat.update(caractere, noeud_tmp_gaddag);
-        return nouvel_etat;
     }
-    return Etat();
+    return nouvel_etat;
 }
 
 Etat::operator bool()
 {
-    if(noeud_courant = nullptr)
+    if(noeud_courant)
     {
         return true;
     }
