@@ -139,8 +139,6 @@ Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
         if(nouvel_etat)
         {
           pile_etat.push_back(nouvel_etat);
-          if(nouvel_etat.est_terminal())
-            etats_finaux.push_back(nouvel_etat);
         }
         
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
@@ -188,5 +186,8 @@ Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
     if(meilleur_etat.points < etats_finaux[i].points)
       meilleur_etat = etats_finaux[i];
   }
+
+  chevalet = meilleur_etat.lettres_restantes;
+  
   return meilleur_etat;
 }

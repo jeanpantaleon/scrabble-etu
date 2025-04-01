@@ -114,7 +114,11 @@ Etat Etat::create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &
     if(noeud_tmp_gaddag)
     {
         nouvel_etat = *this;
-        nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor);
+        if(sp.letter != 0)
+            nouvel_etat.update(lettre, noeud_tmp_gaddag, 1);
+        else
+            nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor);
+        nouvel_etat.mult += sp.bonus.word_factor;
     }
     return nouvel_etat;
 }

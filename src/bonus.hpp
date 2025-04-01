@@ -5,7 +5,7 @@
 struct Bonus {
   //no bonus by default, factors are 1
   Bonus() : 
-    letter_factor(1), word_factor(1) 
+    letter_factor(1), word_factor(0) 
   {}
 
   //initialization with provided factors

@@ -33,7 +33,7 @@ int main() {
   ss << "..............." << std::endl ;
   ss << "..............." << std::endl ;
 
-  board.load(ss) ;
+  // board.load(ss) ;
 
   std::cout << board << std::endl ;
 
@@ -158,8 +158,20 @@ int main() {
   Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
 
   meilleur_etat.afficher_coup();
-
   meilleur_etat.appliquer_etat(board);
+  joueur.piocher(sac_de_lettres);
+
+  meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
+  meilleur_etat.afficher_coup();
+  meilleur_etat.appliquer_etat(board);
+  joueur.piocher(sac_de_lettres);
+
+
+  meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
+  meilleur_etat.afficher_coup();
+  meilleur_etat.appliquer_etat(board);
+  joueur.piocher(sac_de_lettres);
+
 
   std::cout << board << std::endl;
 

@@ -279,7 +279,8 @@ std::vector<Position> Board::list_Spots() const
       }
     }
   }
-  
+  if(spots_valides.size() == 0)
+    spots_valides.push_back(Position(8,8));
   return spots_valides;
 }
 
