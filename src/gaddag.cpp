@@ -31,10 +31,6 @@ Noeud * Gaddag::insererChar(char c, Noeud * courant, bool terminal)
 
 void Gaddag::inserer(std::string mot)
 {
-    /* std::fstream file;
-    file.open("./data/out.txt",std::ios::app|std::ios::out|std::ios::binary);
-    file << mot << std::endl;
-    file.close(); */
     Noeud * courant = racine;
     int i;
     for(i = 0; i < mot.size() - 1; i++)

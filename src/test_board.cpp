@@ -8,25 +8,34 @@
 #include <iostream>
 #include <sstream>
 
-bool position_correcte(Board board, Gaddag gaddag, Position position, bool sens_vertical)
+/**
+ * @brief Vérifie si un lettre à une position forme bien un mot
+ * @param board Le board sur lequel on vérifie
+ * @param gaddag Le gaddag depuis lequel on va vérifier les noeuds
+ * @param position La position qu'on veut vérifier
+ * @param lettre La lettre qu'on veut poser à vérifier
+ * @param sens_vertical Sur quel sens on va vérifier
+ * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
+ */
+bool position_correcte(Board board, Gaddag gaddag, Position position, char lettre, bool sens_vertical)
 {
 	Position position_actuelle = position;
 	Noeud* noeud_actuel = gaddag.racine;
   bool plus_passe = false;
   bool trouve = false;
   bool fini = false;
-  std::cout << position.x << std::endl;
-  std::cout << position.y << std::endl;
-  std::cout << board(position.x, position.y).letter << std::endl;
   
 	Noeud* prochain_noeud;
 
+  int compte = 0;
+
+  char lettre_actuelle = lettre;
+
   while(!fini) {
-    Spot sp = board(position_actuelle.y, position_actuelle.x);
-    if(sp.letter == 0)
+    if(lettre_actuelle == 0)
     {
       if(plus_passe) {
-        if(noeud_actuel->terminal){
+        if(noeud_actuel->terminal || compte == 1){
           trouve = true;
         }
         fini = true;
@@ -37,24 +46,28 @@ bool position_correcte(Board board, Gaddag gaddag, Position position, bool sens_
           noeud_actuel = prochain_noeud;
           position_actuelle = position;
           plus_passe = true;
-          position_actuelle.x++;
+          sens_vertical ? position_actuelle.y++ : position_actuelle.x++;
+        } else {
+          fini = true;
         }
       }
     } else {
-        prochain_noeud = gaddag.recherche_char(sp.letter, noeud_actuel);
+        prochain_noeud = gaddag.recherche_char(lettre_actuelle, noeud_actuel);
         if(prochain_noeud)
         {
           if(plus_passe) {
-            position_actuelle.x++;
+            sens_vertical ? position_actuelle.y++ : position_actuelle.x++;
           } else {
-            position_actuelle.x--;
+            sens_vertical ? position_actuelle.y-- : position_actuelle.x--;
           }
+          compte++;
           noeud_actuel = prochain_noeud;
         } else {
           fini = true;
         }
     }
-    // std::cout << "ça trourne" << std::endl;
+
+    lettre_actuelle = board(position_actuelle.y, position_actuelle.x).letter;
   }
   return trouve;
 	/**
@@ -118,7 +131,7 @@ int main() {
       }
     }
   }
-  
+
 
   printf("Spots chargés : %d\n", (int) spots_valides.size());
 
@@ -133,12 +146,6 @@ int main() {
   printf("Création du joueur.\n");
   Joueur joueur = Joueur();
   joueur.piocher(sac_de_lettres);
-
-  // Spot* s_test = &b(8, 8);
-  // s_test->letter = 'U';
-  // Position p_test(8,8);
-  // std::cout <<  position_correcte(b, gaddag, p_test, false) << std::endl;
-
 
   printf("Le joueur a les lettres : ");
 
@@ -180,20 +187,25 @@ int main() {
       nouvel_etat = etat_courant;
       sp = b(etat_courant.case_jouee.y, etat_courant.case_jouee.x);
 
-      if(etat_courant.est_terminal() && sp.letter == 0)
-      {
-        etats_finaux.push_back(etat_courant);
-      }
+        if(etat_courant.est_terminal() && sp.letter == 0)
+        {
+          etats_finaux.push_back(etat_courant);
+        }
 
-      if(sp.letter != 0)
-      {
-        nouvel_etat = etat_courant.create_nouvel_etat(sp.letter, b, gaddag);
-        if(nouvel_etat)
-          pile_etat.push_back(nouvel_etat);
-        nouvel_etat = etat_courant;
-      }
-      else
-      {
+        if(sp.letter != 0)
+        {
+        noeud_tmp_gaddag = gaddag.recherche_char(sp.letter, etat_courant.noeud_courant);
+        if(noeud_tmp_gaddag)
+        {
+            nouvel_etat.lettres_jouees.push_back(sp.letter);
+            nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+            nouvel_etat.avance();
+            nouvel_etat.points += p.charToLettre(sp.letter).points;
+            pile_etat.push_back(nouvel_etat);
+        }
+        }
+        else
+        {
         noeud_tmp_gaddag = gaddag.recherche_char('+', etat_courant.noeud_courant);
         if(noeud_tmp_gaddag)
         {
@@ -203,14 +215,18 @@ int main() {
         }
         for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
         {
-          noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
-          if(noeud_tmp_gaddag)
-          {
-            nouvel_etat.update(etat_courant.lettres_restantes[i].caractere, noeud_tmp_gaddag, sp.bonus.letter_factor);
-            nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-            pile_etat.push_back(nouvel_etat);
-            nouvel_etat = etat_courant;
-          }
+            noeud_tmp_gaddag = gaddag.recherche_char(etat_courant.lettres_restantes[i].caractere, etat_courant.noeud_courant);
+            if(noeud_tmp_gaddag)
+            {
+              nouvel_etat.lettres_jouees.push_back(etat_courant.lettres_restantes[i].caractere);
+              nouvel_etat.noeud_courant = noeud_tmp_gaddag;
+              nouvel_etat.points += sp.bonus.apply_letter(etat_courant.lettres_restantes[i].points);
+              nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
+              nouvel_etat.avance();
+              if(position_correcte(b, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens_vertical))
+                pile_etat.push_back(nouvel_etat);
+              nouvel_etat = etat_courant;
+            }
         }
       }
     }
