@@ -284,3 +284,7 @@ std::vector<Position> Board::list_Spots() const
   return spots_valides;
 }
 
+void Board::afficher() const {
+  printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+  std::cout << *this << std::endl;
+}

@@ -24,6 +24,7 @@ struct Board {
   Spot spots[225] ;
 
   std::vector<Position> list_Spots() const;
+  void afficher() const;
 } ;
 
 //board display on the console
