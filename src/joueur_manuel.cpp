@@ -55,6 +55,10 @@ void JoueurManuel::jouer(Board &board, Gaddag gaddag) {
   
     int i = 0;
     while (i <= mot.size() && !fini) {
+      if(position_actuelle.y > 14 || position_actuelle.x > 14) {
+        printf("Vous n'avez pas la place d'écrire ce mot à cet endroit.\n");
+        break;
+      }
       Spot spot = board(position_actuelle.y, position_actuelle.x);
       char lettre = 'A'-'a'+mot[i];
       printf("On vérifie le caractère %c\n", lettre);
