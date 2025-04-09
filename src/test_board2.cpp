@@ -4,7 +4,7 @@
 #include "etat.hpp"
 #include "position.hpp"
 #include "points.hpp"
-#include "joueur.hpp"
+#include "joueur_auto.hpp"
 
 #include <iostream>
 #include <sstream>
@@ -78,7 +78,7 @@ int main() {
   SacDeLettres s = SacDeLettres();
 
   printf("Création du joueur.\n");
-  Joueur j = Joueur();
+  JoueurAuto j = JoueurAuto();
   j.piocher(s);
 
   for(int i = 0; i < j.chevalet.size(); i++) {
