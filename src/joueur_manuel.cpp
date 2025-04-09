@@ -1,0 +1,154 @@
+#include "joueur_manuel.hpp"
+#include <queue>
+
+int charInLettreVector(std::vector<Lettre> vec, char lettre) {
+    bool trouve = false;
+    int i = 0;
+    while(i < vec.size() && !trouve) {
+        if(vec[i].caractere == lettre) trouve = true;
+        i++;
+    }
+    if(trouve) return i;
+    return -1;
+}
+
+void JoueurManuel::jouer(Board &board, Gaddag gaddag) {
+
+  afficherChevalet();
+
+  /**
+   * Récupération des instructions du joueur
+   */
+    std::string direction;
+    int x,y;
+    std::string mot;
+  
+    do {  
+      std::cout << "Dans quelle direction jouer ? (ligne/l - colonne/c)";
+      std::cin >> direction;
+    } while(direction != "ligne" && direction != "l" && direction != "colonne" && direction != "c");
+  
+    orientation sens;
+    if(direction == "ligne" || direction == "l") {
+      sens = horizontal;
+    } else {
+      sens = vertical;
+    }
+  
+    std::cout << "\nQuel x ?";
+    std::cin >> x;
+    std::cout << "\nQuel y ?";
+    std::cin >> y;
+    std::cout << "\nQuel mot ?";
+    std::cin >> mot;
+  
+    Position position(x, y);
+  
+    Noeud* noeud_actuel = gaddag.racine;  
+    Position position_actuelle = position;
+    bool trouve = false;
+    bool fini = false;
+    int lettres_posees = 0;
+
+    std::queue<char> lettres_à_poser = {};
+    std::vector<Lettre> copie_chevalet = chevalet;
+  
+    int i = 0;
+    while (i <= mot.size() && !fini) {
+      Spot spot = board(position_actuelle.y, position_actuelle.x);
+      char lettre = 'A'-'a'+mot[i];
+      printf("On vérifie le caractère %c\n", lettre);
+      printf("À cette position, il y a %c\n",spot.letter);
+
+      // Vérification de fin de mot
+      if(mot[i] == '\0') {
+        if(lettres_posees > 0) {
+          if(noeud_actuel->terminal) {
+            if(spot.letter == 0) {
+              printf("C'est bon pour ce mot !\n");
+              trouve = true;
+            } else {
+              printf("Le mot n'est pas complet.");
+            }
+          } else {
+            printf("Ce mot n'existe pas.\n");
+          }
+        } else {
+          printf("Le mot que vous voulez écrire est déjà présent.\n");
+        }
+        fini = true;
+      } else {
+        // On saute le plus dans le gaddag
+        Noeud* prochain_noeud;
+        if(i == 1) {
+          printf("Normalement, on est dans le gaddag avec un + à cette position\n");
+          prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
+          if(prochain_noeud)
+          {
+            noeud_actuel = prochain_noeud;
+          } else {
+            fini = true;
+          }
+        }
+
+        // Vérification qu'on a le droit de poser le mot à cet endroit
+        if(spot.letter == 0) {
+          int lettreDansChevalet = charInLettreVector(copie_chevalet, lettre);
+          if(lettreDansChevalet > -1) {
+            prochain_noeud = gaddag.recherche_char(lettre, noeud_actuel);
+            if(prochain_noeud) {
+              if(board.position_correcte(gaddag, position_actuelle, lettre, !sens)) {
+                lettres_à_poser.push(lettre);
+                copie_chevalet.erase(copie_chevalet.begin() + lettreDansChevalet);
+                sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
+                noeud_actuel = prochain_noeud;
+                lettres_posees++;
+              } else {
+                fini = true;
+                printf("Poser la lettre %c à cet endroit ne fonctionne pas.\n", lettre);
+              }
+            } else {
+              fini = true;
+              printf("Le mot n'existe pas.\n");
+            }
+          } else {
+            fini = true;
+            printf("Vous n'avez pas la lettre %c dans votre chevalet.\n", lettre);
+          }
+        } else {
+          if(lettre == spot.letter) {
+            prochain_noeud = gaddag.recherche_char(lettre, noeud_actuel);
+            if(prochain_noeud) {
+              lettres_à_poser.push('/');
+              sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
+              noeud_actuel = prochain_noeud;
+            } else {
+              fini = true;
+              printf("Le mot n'existe pas.\n");
+            }
+          } else {
+            printf("Vous ne pouvez pas poser %c par dessus %c\n", lettre, spot.letter);
+            fini = true;
+          }
+        }
+      }
+      i++;
+    }
+    if(trouve) {
+      std::cout << "Vous posez le mot \"" << mot << "\"." << std::endl;
+
+      position_actuelle = position;
+      while(!lettres_à_poser.empty()) {
+        Spot s = board(position_actuelle.y, position_actuelle.x);
+        if(board(position_actuelle.y, position_actuelle.x).letter == 0) {
+          board(position_actuelle.y, position_actuelle.x).letter = lettres_à_poser.front();
+          lettres_à_poser.pop();
+        } else {
+          lettres_à_poser.pop();
+        }
+        sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
+      }
+
+      chevalet = copie_chevalet;
+    }
+  }

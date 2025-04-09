@@ -22,6 +22,10 @@ set(test_sources
   src/etat.cpp
   src/joueur.hpp
   src/joueur.cpp
+  src/joueur_auto.hpp
+  src/joueur_auto.cpp
+  src/joueur_manuel.hpp
+  src/joueur_manuel.cpp
   src/points.hpp
 )
 

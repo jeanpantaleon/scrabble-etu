@@ -9,20 +9,20 @@
 #include "gaddag.hpp"
 #include "etat.hpp"
 
-class Joueur
-{
+class Joueur {
 private:
-    int taille_chevalet;
 
 public:
     std::vector<Lettre> chevalet;
+    int taille_chevalet;
 
     Joueur();
     Joueur(int taille_chevalet);
     ~Joueur();
     void piocher(SacDeLettres& sac);
-    void jouer(Board &board, Gaddag gaddag);
-    Etat trouver_meilleur_coup(Board &board, Gaddag gaddag);
+    virtual void jouer(Board &board, Gaddag gaddag);
+
+    void afficherChevalet() const ;
 };
 
 #endif
