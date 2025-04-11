@@ -15,7 +15,8 @@ void JoueurAuto::jouer(Board &board, Gaddag gaddag)
 Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 {
     std::vector<Position> spots_valides = board.list_Spots();
-    std::vector<Etat> etats_finaux = {};
+    TasBin<Etat> etats_finaux = {};
+    etats_finaux.insert(Etat());
 
     for (Position spot_valide : spots_valides) {
 
@@ -70,7 +71,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
                 {
                   pile_etat.push_back(nouvel_etat);
                   if(nouvel_etat.est_terminal())
-                    etats_finaux.push_back(nouvel_etat);
+                    etats_finaux.insert(nouvel_etat);
                 }
               }
             }
@@ -85,7 +86,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
               {
                 pile_etat.push_back(nouvel_etat);
                 if(nouvel_etat.est_terminal())
-                  etats_finaux.push_back(nouvel_etat);
+                  etats_finaux.insert(nouvel_etat);
               }
             }
           }
@@ -96,11 +97,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 
   Etat meilleur_etat;
   
-  for(int i = 0; i < etats_finaux.size(); i++)
-  {
-    if(meilleur_etat.points < etats_finaux[i].points)
-      meilleur_etat = etats_finaux[i];
-  }
+  meilleur_etat = etats_finaux.retirer();
 
   chevalet = meilleur_etat.lettres_restantes;
   

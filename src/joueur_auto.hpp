@@ -8,6 +8,7 @@
 #include "board.hpp"
 #include "gaddag.hpp"
 #include "etat.hpp"
+#include "TasBin.tpp"
 
 #include "joueur.hpp"
 
