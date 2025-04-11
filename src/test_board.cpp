@@ -4,18 +4,18 @@
 #include "etat.hpp"
 #include "position.hpp"
 #include "points.hpp"
-#include "joueur.hpp"
+#include "joueur_auto.hpp"
+#include "joueur_manuel.hpp"
 #include "TasBin.tpp"
 
 #include <iostream>
 #include <sstream>
 
+int tour = 0;
 
 int main() {
   Board board ;
   Points p;
-
-  std::cout << board << std::endl ;
 
   std::stringstream ss ;
   ss << "..............." << std::endl ;
@@ -45,156 +45,50 @@ int main() {
 
   printf("Spots chargés : %d\n", (int) spots_valides.size());
 
+  printf("Chargement du dictionnaire...\n");
   Gaddag gaddag = Gaddag();
   gaddag.chargerDict("./data/dico.txt");
-
   printf("Dictionnaire chargé.\n");
 
   printf("Création du sac de lettre\n");
   SacDeLettres sac_de_lettres = SacDeLettres();
 
   printf("Création du joueur.\n");
-  Joueur joueur = Joueur();
-  /* joueur.piocher(sac_de_lettres);
+  JoueurAuto joueurAuto = JoueurAuto();
 
-  printf("Le joueur a les lettres : ");
+  printf("Joueur manuel\n");
+  JoueurManuel joueurManuel = JoueurManuel();
 
-  for(int i = 0; i < joueur.chevalet.size(); i++) {
-    Noeud * prochain_noeud = gaddag.recherche_char(joueur.chevalet[i].caractere, gaddag.racine);
-    if(prochain_noeud == nullptr) continue;
-    std::cout << &(prochain_noeud)->valeur << " ";
-  }
-  std::cout << std::endl; */
+  Joueur * joueurs [2];
+  joueurs[0] = &joueurAuto;
+  joueurs[1] = &joueurManuel;
 
-  // std::vector<Etat> etats_finaux = {};
+  std::string entree;
+  do {
+    std::cout << "Rentrez la commande: ";
+    std::cin >> entree;
+    if(entree == "j" || entree == "jouer") {
 
-  // for (Position spot_valide : spots_valides) {
-
-  //   std::vector<Etat> pile_etat = {};
-    
-  //   Etat etat_init;
-  //   etat_init.case_jouee = spot_valide;
-  //   etat_init.spot_initial = etat_init.case_jouee;
-  //   etat_init.lettres_jouees = {};
-  //   etat_init.lettres_restantes = joueur.chevalet;
-  //   etat_init.noeud_courant = gaddag.racine;
-
-  //   Etat etat_init_vertical = etat_init;
-  //   etat_init_vertical.sens = vertical;
-
-  //   pile_etat.push_back(etat_init);
-  //   pile_etat.push_back(etat_init_vertical);
-
-  //   Etat etat_courant;
-  //   Etat nouvel_etat;
-
-  //   while (pile_etat.size() > 0)
-  //   {
-  //     etat_courant = pile_etat.back();
-  //     pile_etat.pop_back();
-
-  //     if(board(etat_courant.case_jouee.y, etat_courant.case_jouee.x).letter != 0)
-  //     {
-  //       nouvel_etat = etat_courant.create_nouvel_etat(gaddag, board);
-  //       if(nouvel_etat)
-  //         pile_etat.push_back(nouvel_etat);
-  //     }
-  //     else
-  //     {
-  //       nouvel_etat = etat_courant.create_nouvel_etat(Lettre('+', 0), gaddag, board);
-  //       if(nouvel_etat)
-  //       {
-  //         pile_etat.push_back(nouvel_etat);
-  //         if(nouvel_etat.est_terminal())
-  //           etats_finaux.push_back(nouvel_etat);
-  //       }
-        
-  //       for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-  //       {
-  //         if(etat_courant.lettres_restantes[i].caractere == '?') 
-  //         {
-  //           for(char c = 'A'; c <= 'Z'; c++) 
-  //           {
-  //             nouvel_etat = etat_courant.create_nouvel_etat(Lettre(c, 0), gaddag, board);
-  //             if(nouvel_etat)
-  //             {
-  //               nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-  //               if(position_correcte(board, gaddag, etat_courant.case_jouee, c, !etat_courant.sens))
-  //               {
-  //                 pile_etat.push_back(nouvel_etat);
-  //                 if(nouvel_etat.est_terminal())
-  //                   etats_finaux.push_back(nouvel_etat);
-  //               }
-  //             }
-  //           }
-  //         } 
-  //         else 
-  //         {
-  //           nouvel_etat = etat_courant.create_nouvel_etat(etat_courant.lettres_restantes[i], gaddag, board);
-  //           if(nouvel_etat)
-  //           {
-  //             nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-  //             if(position_correcte(board, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
-  //             {
-  //               pile_etat.push_back(nouvel_etat);
-  //               if(nouvel_etat.est_terminal())
-  //                 etats_finaux.push_back(nouvel_etat);
-  //             }
-  //           }
-  //         }
-  //       }
-  //     }
-  //   }  
-  // }
-
-  // Etat meilleur_etat;
-  
-  // for(int i = 0; i < etats_finaux.size(); i++)
-  // {
-  //   if(meilleur_etat.points < etats_finaux[i].points)
-  //     meilleur_etat = etats_finaux[i];
-  // }
-
-  /* Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
-
-  meilleur_etat.afficher_coup();
-  meilleur_etat.appliquer_etat(board);
-  joueur.piocher(sac_de_lettres);
-
-  meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
-  meilleur_etat.afficher_coup();
-  meilleur_etat.appliquer_etat(board);
-  joueur.piocher(sac_de_lettres);
-
-
-  meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
-  meilleur_etat.afficher_coup();
-  meilleur_etat.appliquer_etat(board);
-  joueur.piocher(sac_de_lettres);
-
-
-  std::cout << board << std::endl; */
-
-  while(sac_de_lettres.sac.size() > 0) {
-    joueur.piocher(sac_de_lettres);
-    std::cout << "nb lettres dans le sac : " << sac_de_lettres.sac.size() << std::endl;
-    Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
-    meilleur_etat.afficher_coup();
-    meilleur_etat.appliquer_etat(board);
-    std::cout << board << std::endl;
-    std::cout << "nb lettres dans le sac : " << sac_de_lettres.sac.size() << std::endl;
-  }
-
-  // TasBin<int> test;
-  // test.insert(4);
-  // test.insert(98);
-  // test.insert(0);
-  // test.insert(13);
-  // std::cout << test.retirer() << std::endl;
-  // std::cout << test.retirer() << std::endl;
-  // std::cout << test.retirer() << std::endl;
-  // std::cout << test.retirer() << std::endl;
-  // std::cout << test.retirer() << std::endl;
+      Joueur * joueur_actuel;
+      while(sac_de_lettres.sac.size() > 0) {
+        printf("%d", tour % 2);
+        std::cout << "Le joueur est de type : " << std::endl;
+        joueur_actuel = joueurs[tour % 2];
+        joueur_actuel->piocher(sac_de_lettres);
+        joueur_actuel->jouer(board, gaddag);
+        board.afficher();
+        tour++;
+      }
+    } else if(entree == "help" || entree == "h") {
+      printf("\nVoici les commandes disponible:\n");
+      printf("- jouer (j): faire jouer un coup au robot\n");
+      printf("- stop: arrêter le programme\n");
+      printf("- show (sh): afficher la planche\n");
+      printf("- help (h): affiche ce menu\n");
+    } else if(entree == "show" || entree == "sh") {
+      board.afficher();
+    }
+  } while(sac_de_lettres.sac.size() > 0 && (entree != "stop"));
 
   return 0;
 }

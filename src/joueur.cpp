@@ -25,170 +25,111 @@ void Joueur::piocher(SacDeLettres& sac)
 
 void Joueur::jouer(Board &board, Gaddag gaddag)
 {
-    printf("Recherche du coup...");
-
-    printf("Le joueur a les lettres : ");
 }
 
-/**
- * @brief Vérifie si un lettre à une position forme bien un mot
- * @param board Le board sur lequel on vérifie
- * @param gaddag Le gaddag depuis lequel on va vérifier les noeuds
- * @param position La position qu'on veut vérifier
- * @param lettre La lettre qu'on veut poser à vérifier
- * @param sens Sur quel sens on va vérifier
- * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
- */
-bool position_correcte(Board board, Gaddag gaddag, Position position, char lettre, orientation sens)
-{
-	Position position_actuelle = position;
-	Noeud* noeud_actuel = gaddag.racine;
+void Joueur::afficherChevalet() const {
+  printf("Le joueur a les lettres :");
+  for(Lettre lettre : chevalet) {
+    printf("%c ", lettre.caractere);
+  }
+  printf("\n");
+}
+
+void jouerManuel(Gaddag gaddag, Board board) {
+  std::string direction;
+  int x,y;
+  std::string mot;
+
+  do {  
+    std::cout << "Dans quelle direction jouer ? (ligne/l - colonne/c)";
+    std::cin >> direction;
+
+  } while(direction != "ligne" && direction != "l" && direction != "colonne" && direction != "c");
+
+  orientation sens;
+  if(direction == "ligne" || direction == "l") {
+    sens = horizontal;
+  } else {
+    sens = vertical;
+  }
+
+  std::cout << "\nQuel x ?";
+  std::cin >> x;
+  std::cout << "\nQuel y ?";
+  std::cin >> y;
+  std::cout << "\nQuel mot ?";
+  std::cin >> mot;
+
+  Position position(x, y);
+
+  /**
+   * Si je suis à la 2ième lettre, j'avance dans la piste + du gaddag
+   * Si la position sur le plateau n'est pas vide
+   *  Je vérifie que le caractère actuel dans le mot est le même
+   *  Si oui
+   *    On progresse
+   *  Si non
+   *    On a un problème, le mot n'est pas valable à cette position => fini <- false
+   * Si la position est vide
+   *  Je regarde la lettre dans le mot
+   *  Est-elle présente dans mes lettres et non utilisée ?
+   *  Oui
+   *    Je l'ajoute aux lettres jouées, je la retire des lettres restantes
+   *  Non
+   *    Je ne peux pas jouer ce mot
+  
+   */
+
+  Noeud* noeud_actuel = gaddag.racine;  
+  Position position_actuelle = position;
   bool plus_passe = false;
   bool trouve = false;
   bool fini = false;
-  
-	Noeud* prochain_noeud;
+  Etat etat(sens);
+  etat.invert = false;
+  etat.case_jouee = position_actuelle;
+  etat.noeud_courant = gaddag.racine;
 
-  int compte = 0;
-
-  char lettre_actuelle = lettre;
-
-  while(!fini) {
-    if(lettre_actuelle == 0)
-    {
-      if(plus_passe) {
-        if(noeud_actuel->terminal || compte == 1){
-          trouve = true;
-        }
-        fini = true;
+  int i = 0;
+  while (i <= mot.size() && !fini) {
+    char lettre = 'A'-'a'+mot[i];
+    printf("On vérifie le caractère %c\n", lettre);
+    Noeud* prochain_noeud;
+    if(i == 1) {
+      printf("Normalement, on est dans le gaddag avec un + à cette position\n");
+      prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
+      if(prochain_noeud)
+      {
+        noeud_actuel = prochain_noeud;
       } else {
-        prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
-        if(prochain_noeud)
-        {
+        fini = true;
+      }
+    }
+    Spot s = board(position.y, position.x);
+    if(s.letter == 0) {
+      prochain_noeud = gaddag.recherche_char(lettre, noeud_actuel);
+      if(prochain_noeud)
+      {
+        printf("La lettre existe bien dans le gaddag\n");
+  
+        if(board.position_correcte(gaddag, position_actuelle, lettre, !sens)) {
+          printf("On a le droit de mettre le caractère à cet endroit\n");
           noeud_actuel = prochain_noeud;
           position_actuelle = position;
-          plus_passe = true;
           sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
         } else {
           fini = true;
         }
-      }
-    } else {
-        prochain_noeud = gaddag.recherche_char(lettre_actuelle, noeud_actuel);
-        if(prochain_noeud)
-        {
-          if(plus_passe) {
-            sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
-          } else {
-            sens == vertical ? position_actuelle.y-- : position_actuelle.x--;
-          }
-          compte++;
-          noeud_actuel = prochain_noeud;
-        } else {
-          fini = true;
-        }
+      } else {
+        fini = true;
+        if(noeud_actuel->terminal) trouve = true;
+      }    
     }
 
-    lettre_actuelle = board(position_actuelle.y, position_actuelle.x).letter;
+    i++;
   }
-  return trouve;
-	/**
-	 * Reprends la grande boucle avec juste l'étape de "rajouter les états selon les lettres à jouer" en moins
-	 */
-}
+  if(!trouve) printf("Non ça marche pas ici\n");
+  else {
 
-Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
-{
-    std::vector<Position> spots_valides = board.list_Spots();
-    TasBin<Etat> etats_finaux;
-    etats_finaux.insert(Etat());
-
-    for (Position spot_valide : spots_valides) {
-
-    std::vector<Etat> pile_etat = {};
-    
-    Etat etat_init;
-    etat_init.case_jouee = spot_valide;
-    etat_init.spot_initial = etat_init.case_jouee;
-    etat_init.lettres_jouees = {};
-    etat_init.lettres_restantes = chevalet;
-    etat_init.noeud_courant = gaddag.racine;
-
-    Etat etat_init_vertical = etat_init;
-    etat_init_vertical.sens = vertical;
-
-    pile_etat.push_back(etat_init);
-    pile_etat.push_back(etat_init_vertical);
-
-    Etat etat_courant;
-    Etat nouvel_etat;
-
-    while (pile_etat.size() > 0)
-    {
-      etat_courant = pile_etat.back();
-      pile_etat.pop_back();
-
-      if(board(etat_courant.case_jouee.y, etat_courant.case_jouee.x).letter != 0)
-      {
-        nouvel_etat = etat_courant.create_nouvel_etat(gaddag, board);
-        if(nouvel_etat)
-          pile_etat.push_back(nouvel_etat);
-      }
-      else
-      {
-        nouvel_etat = etat_courant.create_nouvel_etat(Lettre('+', 0), gaddag, board);
-        if(nouvel_etat)
-        {
-          pile_etat.push_back(nouvel_etat);
-        }
-        
-        for (int i = 0; i < etat_courant.lettres_restantes.size(); i++)
-        {
-          if(etat_courant.lettres_restantes[i].caractere == '?') 
-          {
-            for(char c = 'A'; c <= 'Z'; c++) 
-            {
-              nouvel_etat = etat_courant.create_nouvel_etat(Lettre(c, 0), gaddag, board);
-              if(nouvel_etat)
-              {
-                nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-                if(position_correcte(board, gaddag, etat_courant.case_jouee, c, !etat_courant.sens))
-                {
-                  pile_etat.push_back(nouvel_etat);
-                  if(nouvel_etat.est_terminal())
-                    etats_finaux.insert(nouvel_etat);
-                }
-              }
-            }
-          } 
-          else 
-          {
-            nouvel_etat = etat_courant.create_nouvel_etat(etat_courant.lettres_restantes[i], gaddag, board);
-            if(nouvel_etat)
-            {
-              nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-              if(position_correcte(board, gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
-              {
-                pile_etat.push_back(nouvel_etat);
-                if(nouvel_etat.est_terminal())
-                  etats_finaux.insert(nouvel_etat);
-              }
-            }
-          }
-        }
-      }
-    }  
   }
-
-  Etat meilleur_etat = etats_finaux.retirer();
-  
-  // for(int i = 0; i < etats_finaux.size(); i++)
-  // {
-  //   if(meilleur_etat.points < etats_finaux[i].points)
-  //     meilleur_etat = etats_finaux[i];
-  // }
-
-  chevalet = meilleur_etat.lettres_restantes;
-  
-  return meilleur_etat;
 }

@@ -8,15 +8,6 @@
 #include "board.hpp"
 #include "points.hpp"
 
-enum orientation { vertical = true, horizontal = false };
-
-inline orientation operator!(orientation o2) {
-    if(o2 == vertical)
-        return horizontal;
-    else
-        return vertical;
-}
-
 struct Etat
 {
     Position case_jouee;

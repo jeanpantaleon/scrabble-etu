@@ -284,3 +284,74 @@ std::vector<Position> Board::list_Spots() const
   return spots_valides;
 }
 
+void Board::afficher() const {
+  printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
+  std::cout << *this << std::endl;
+}
+
+/**
+ * @brief Vérifie si un lettre à une position forme bien un mot
+ * @param board Le board sur lequel on vérifie
+ * @param gaddag Le gaddag depuis lequel on va vérifier les noeuds
+ * @param position La position qu'on veut vérifier
+ * @param lettre La lettre qu'on veut poser à vérifier
+ * @param sens Sur quel sens on va vérifier
+ * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
+ */
+bool Board::position_correcte(Gaddag gaddag, Position position, char lettre, orientation sens)
+{
+	Position position_actuelle = position;
+	Noeud* noeud_actuel = gaddag.racine;
+  bool plus_passe = false;
+  bool trouve = false;
+  bool fini = false;
+  
+	Noeud* prochain_noeud;
+
+  int compte = 0;
+
+  char lettre_actuelle = lettre;
+
+  while(!fini) {
+    if(lettre_actuelle == 0)
+    {
+      if(plus_passe) {
+        if(noeud_actuel->terminal || compte == 1){
+          trouve = true;
+        }
+        fini = true;
+      } else {
+        prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
+        if(prochain_noeud)
+        {
+          noeud_actuel = prochain_noeud;
+          position_actuelle = position;
+          plus_passe = true;
+          sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
+        } else {
+          fini = true;
+        }
+      }
+    } else {
+        prochain_noeud = gaddag.recherche_char(lettre_actuelle, noeud_actuel);
+        if(prochain_noeud)
+        {
+          if(plus_passe) {
+            sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
+          } else {
+            sens == vertical ? position_actuelle.y-- : position_actuelle.x--;
+          }
+          compte++;
+          noeud_actuel = prochain_noeud;
+        } else {
+          fini = true;
+        }
+    }
+
+    lettre_actuelle = (*this)(position_actuelle.y, position_actuelle.x).letter;
+  }
+  return trouve;
+	/**
+	 * Reprends la grande boucle avec juste l'étape de "rajouter les états selon les lettres à jouer" en moins
+	 */
+}
