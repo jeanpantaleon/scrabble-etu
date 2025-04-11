@@ -31,7 +31,7 @@ Etat::Etat(orientation _sens) :
 //     mult = e2.mult;
 // }
 
-void Etat::avance()
+bool Etat::avance()
 {
     if(sens == vertical) {
         if(invert)
@@ -43,7 +43,10 @@ void Etat::avance()
             case_jouee.x++;
         else
             case_jouee.x--;
+        if(case_jouee.x < 0 || case_jouee.x > 15)
+            return false;
     }
+    return true;
 }
 
 bool Etat::est_terminal() const
@@ -90,7 +93,7 @@ void Etat::afficher_coup()
     printf(" et vaut %d points\n", points);
 }
 
-void Etat::update(Lettre lettre, Noeud * position_gaddag, int mult)
+bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mult)
 {
     Points p;
     lettres_jouees.push_back(lettre.caractere);
@@ -102,7 +105,7 @@ void Etat::update(Lettre lettre, Noeud * position_gaddag, int mult)
     }
     else
         points += (lettre.points * mult);
-    avance();
+    return avance();
 }
 
 Etat Etat::create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &b) const
@@ -115,9 +118,16 @@ Etat Etat::create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &
     {
         nouvel_etat = *this;
         if(sp.letter != 0)
-            nouvel_etat.update(lettre, noeud_tmp_gaddag, 1);
+        {
+            if(!nouvel_etat.update(lettre, noeud_tmp_gaddag, 1))
+                return Etat();
+        }
         else
-            nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor);
+        {
+            if(!nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor))
+                return Etat();
+        }
+            
         nouvel_etat.mult += sp.bonus.word_factor;
     }
     return nouvel_etat;
@@ -136,4 +146,21 @@ Etat::operator bool()
         return true;
     }
     return false;
+}
+
+bool Etat::operator<(const Etat &e1)
+{
+    return points < e1.points;
+}
+bool Etat::operator>(const Etat &e1)
+{
+    return points > e1.points;
+}
+bool Etat::operator<=(const Etat &e1)
+{
+    return points <= e1.points;
+}
+bool Etat::operator>=(const Etat &e1)
+{
+    return points >= e1.points;
 }

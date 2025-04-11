@@ -5,6 +5,7 @@
 #include "position.hpp"
 #include "points.hpp"
 #include "joueur.hpp"
+#include "TasBin.tpp"
 
 #include <iostream>
 #include <sstream>
@@ -176,11 +177,24 @@ int main() {
 
   while(sac_de_lettres.sac.size() > 0) {
     joueur.piocher(sac_de_lettres);
+    std::cout << "nb lettres dans le sac : " << sac_de_lettres.sac.size() << std::endl;
     Etat meilleur_etat = joueur.trouver_meilleur_coup(board, gaddag);
     meilleur_etat.afficher_coup();
     meilleur_etat.appliquer_etat(board);
-    // std::cout << board << std::endl;
+    std::cout << board << std::endl;
+    std::cout << "nb lettres dans le sac : " << sac_de_lettres.sac.size() << std::endl;
   }
+
+  // TasBin<int> test;
+  // test.insert(4);
+  // test.insert(98);
+  // test.insert(0);
+  // test.insert(13);
+  // std::cout << test.retirer() << std::endl;
+  // std::cout << test.retirer() << std::endl;
+  // std::cout << test.retirer() << std::endl;
+  // std::cout << test.retirer() << std::endl;
+  // std::cout << test.retirer() << std::endl;
 
   return 0;
 }

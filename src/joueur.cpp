@@ -17,7 +17,7 @@ Joueur::~Joueur()
 
 void Joueur::piocher(SacDeLettres& sac)
 {
-    while (chevalet.size() < taille_chevalet && !sac.sac.empty())
+    while (chevalet.size() <= taille_chevalet && !sac.sac.empty())
     {
         chevalet.push_back(sac.prendreLettre());
     }
@@ -100,7 +100,8 @@ bool position_correcte(Board board, Gaddag gaddag, Position position, char lettr
 Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 {
     std::vector<Position> spots_valides = board.list_Spots();
-    std::vector<Etat> etats_finaux = {};
+    TasBin<Etat> etats_finaux;
+    etats_finaux.insert(Etat());
 
     for (Position spot_valide : spots_valides) {
 
@@ -155,7 +156,7 @@ Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
                 {
                   pile_etat.push_back(nouvel_etat);
                   if(nouvel_etat.est_terminal())
-                    etats_finaux.push_back(nouvel_etat);
+                    etats_finaux.insert(nouvel_etat);
                 }
               }
             }
@@ -170,7 +171,7 @@ Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
               {
                 pile_etat.push_back(nouvel_etat);
                 if(nouvel_etat.est_terminal())
-                  etats_finaux.push_back(nouvel_etat);
+                  etats_finaux.insert(nouvel_etat);
               }
             }
           }
@@ -179,13 +180,13 @@ Etat Joueur::trouver_meilleur_coup(Board &board, Gaddag gaddag)
     }  
   }
 
-  Etat meilleur_etat;
+  Etat meilleur_etat = etats_finaux.retirer();
   
-  for(int i = 0; i < etats_finaux.size(); i++)
-  {
-    if(meilleur_etat.points < etats_finaux[i].points)
-      meilleur_etat = etats_finaux[i];
-  }
+  // for(int i = 0; i < etats_finaux.size(); i++)
+  // {
+  //   if(meilleur_etat.points < etats_finaux[i].points)
+  //     meilleur_etat = etats_finaux[i];
+  // }
 
   chevalet = meilleur_etat.lettres_restantes;
   

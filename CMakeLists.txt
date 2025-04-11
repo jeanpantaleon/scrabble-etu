@@ -23,6 +23,7 @@ set(test_sources
   src/joueur.hpp
   src/joueur.cpp
   src/points.hpp
+  src/TasBin.tpp
 )
 
 # Applications

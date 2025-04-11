@@ -29,17 +29,22 @@ struct Etat
     int points;
     int mult;
 
+
     Etat();
     Etat(orientation sens);
 
-    void avance();
+    bool avance();
     bool est_terminal() const;
     void appliquer_etat(Board &board);
     void afficher_coup();
-    void update(Lettre lettre, Noeud * position_gaddag, int mult = 1);
+    bool update(Lettre lettre, Noeud * position_gaddag, int mult = 1);
     Etat create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &b) const;
     Etat create_nouvel_etat(const Gaddag &gaddag, const Board &b) const;
     operator bool();
+    bool operator <(const Etat &e1);
+    bool operator >(const Etat &e1);
+    bool operator <=(const Etat &e1);
+    bool operator >=(const Etat &e1);
     // void operator= (const Etat &e2);
 
     /* bool dansDico(const gaddag &dico, lettre lettre, Bonus b)
