@@ -6,5 +6,7 @@ Makefile
 cmake_install.cmake
 test_board
 test_board2
+main_soutenance
+sortie.txt
 out.txt
 .vscode
