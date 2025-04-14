@@ -34,6 +34,7 @@ SacDeLettres::SacDeLettres()
     ajouter_lettre(Lettre('Z',10),1);
 
     rng = std::default_random_engine(seed());
+    melanger();
 }
 
 void SacDeLettres::ajouter_lettre(Lettre l, int exemplaires)
