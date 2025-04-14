@@ -55,6 +55,7 @@ int main() {
 
   printf("Création du joueur.\n");
   JoueurAuto joueurAuto = JoueurAuto();
+  JoueurAuto joueurAuto2 = JoueurAuto();
 
   printf("Joueur manuel\n");
   JoueurManuel joueurManuel = JoueurManuel();

@@ -9,16 +9,19 @@
 #include "gaddag.hpp"
 #include "etat.hpp"
 #include "TasBin.tpp"
+#include "difficulte.hpp"
 
 #include "joueur.hpp"
 
 class JoueurAuto : public Joueur {
 public:
-    JoueurAuto() : Joueur() {};
-    JoueurAuto(int taille_chevalet) : Joueur(taille_chevalet) {};
+    JoueurAuto() : type_difficulte(difficile), Joueur() {};
+    JoueurAuto(int taille_chevalet, difficulte _difficulte) : Joueur(taille_chevalet), type_difficulte(_difficulte) {};
     ~JoueurAuto();
     bool jouer(Board &board, Gaddag gaddag);
+    difficulte type_difficulte;
     Etat trouver_meilleur_coup(Board &board, Gaddag gaddag);
+    Etat coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte portion_ou_piocher);
 };
 
 #endif

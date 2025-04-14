@@ -12,6 +12,7 @@ struct TasBin
     int getParent(int index);
     void insert(E element);
     E retirer();
+    int size = 0;
 };
 
 template<class E>
@@ -42,6 +43,7 @@ void TasBin<E>::insert(E element)
         parent = getParent(index);
     }
     tab.insert(tab.begin() + index, element);
+    size++;
 }
 
 template <class E>
@@ -62,6 +64,7 @@ E TasBin<E>::retirer()
         }
         tab[index] = valeur;
     }
+    size--;
     return res;
 }
 
