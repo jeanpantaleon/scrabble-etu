@@ -48,10 +48,15 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
       sens = vertical;
     }
   
-    std::cout << "\nQuel x ?";
+    do {
+      std::cout << "\nQuel x ?";
     std::cin >> x;
-    std::cout << "\nQuel y ?";
-    std::cin >> y;
+    } while (x < 0);
+    do {
+      std::cout << "\nQuel y ?";
+      std::cin >> y;
+    } while (y < 0);
+
     std::cout << "\nQuel mot ?";
     std::cin >> mot;
   
