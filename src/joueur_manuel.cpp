@@ -100,10 +100,10 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
         if(lettres_posees > 0) {
           if(noeud_actuel->terminal) {
             if(spot.letter == 0) {
-              printf("C'est bon pour ce mot !\n");
+              printf("Ce mot est valide !\n");
               trouve = true;
             } else {
-              printf("Le mot n'est pas complet.");
+              printf("Ce mot n'est pas complet.");
             }
           } else {
             printf("Ce mot n'existe pas.\n");
