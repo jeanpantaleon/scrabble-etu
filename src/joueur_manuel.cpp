@@ -65,6 +65,19 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
 
     std::queue<char> lettres_à_poser = {};
     std::vector<Lettre> copie_chevalet = chevalet;
+
+    // Si le mot est trop long
+    if(sens == horizontal) {
+      if(mot.size()-1+x > 14) {
+        printf("Ce mot est trop long pour cette position.\n");
+        return false;
+      }
+    } else {
+      if(mot.size()-1+y > 14) {
+        printf("Ce mot est trop long pour cette position.\n");
+        return false;
+      }
+    }
   
     int i = 0;
     while (i <= mot.size() && !fini) {
