@@ -13,7 +13,7 @@
 
 class JoueurManuel : public Joueur {
 public:
-    void jouer(Board &board, Gaddag gaddag);
+    bool jouer(Board &board, Gaddag gaddag);
 };
 
 #endif

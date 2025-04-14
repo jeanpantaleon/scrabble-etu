@@ -4,12 +4,13 @@ JoueurAuto::~JoueurAuto()
 {
 }
 
-void JoueurAuto::jouer(Board &board, Gaddag gaddag)
+bool JoueurAuto::jouer(Board &board, Gaddag gaddag)
 {
     printf("Recherche du coup...");
     Etat meilleur_etat = trouver_meilleur_coup(board, gaddag);
     // meilleur_etat.afficher_coup();
     meilleur_etat.appliquer_etat(board);
+    return true;
 }
 
 Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)

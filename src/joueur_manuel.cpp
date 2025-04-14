@@ -12,7 +12,20 @@ int charInLettreVector(std::vector<Lettre> vec, char lettre) {
     return -1;
 }
 
-void JoueurManuel::jouer(Board &board, Gaddag gaddag) {
+bool positionDansVector(std::vector<Position> vec, Position pos) {
+  bool trouve = false;
+  int i = 0;
+  while(i < vec.size() && !trouve) {
+    if(vec[i].x == pos.x && vec[i].y == pos.y) trouve = true;
+    i++;
+  }
+  if(trouve) return true;
+  return false;
+}
+
+bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
+
+  std::vector<Position> spots_valides = board.list_Spots();
 
   afficherChevalet();
 
@@ -154,5 +167,8 @@ void JoueurManuel::jouer(Board &board, Gaddag gaddag) {
       }
 
       chevalet = copie_chevalet;
+      return true;
+    } else {
+      return false;
     }
   }

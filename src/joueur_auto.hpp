@@ -17,7 +17,7 @@ public:
     JoueurAuto() : Joueur() {};
     JoueurAuto(int taille_chevalet) : Joueur(taille_chevalet) {};
     ~JoueurAuto();
-    void jouer(Board &board, Gaddag gaddag);
+    bool jouer(Board &board, Gaddag gaddag);
     Etat trouver_meilleur_coup(Board &board, Gaddag gaddag);
 };
 

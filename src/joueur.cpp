@@ -23,7 +23,7 @@ void Joueur::piocher(SacDeLettres& sac)
     }
 }
 
-void Joueur::jouer(Board &board, Gaddag gaddag)
+bool Joueur::jouer(Board &board, Gaddag gaddag)
 {
 }
 

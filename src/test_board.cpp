@@ -75,7 +75,10 @@ int main() {
         std::cout << "Le joueur est de type : " << std::endl;
         joueur_actuel = joueurs[tour % 2];
         joueur_actuel->piocher(sac_de_lettres);
-        joueur_actuel->jouer(board, gaddag);
+        bool coup_joue;
+        do { 
+          coup_joue = joueur_actuel->jouer(board, gaddag);
+        } while (coup_joue != true);
         board.afficher();
         tour++;
       }
