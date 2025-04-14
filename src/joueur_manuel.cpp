@@ -74,8 +74,8 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
       }
       Spot spot = board(position_actuelle.y, position_actuelle.x);
       char lettre = 'A'-'a'+mot[i];
-      printf("On vérifie le caractère %c\n", lettre);
-      printf("À cette position, il y a %c\n",spot.letter);
+      // printf("On vérifie le caractère %c\n", lettre);
+      // printf("À cette position, il y a %c\n",spot.letter);
 
       // Vérification de fin de mot
       if(mot[i] == '\0') {
@@ -98,7 +98,7 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
         // On saute le plus dans le gaddag
         Noeud* prochain_noeud;
         if(i == 1) {
-          printf("Normalement, on est dans le gaddag avec un + à cette position\n");
+          // printf("Normalement, on est dans le gaddag avec un + à cette position\n");
           prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
           if(prochain_noeud)
           {

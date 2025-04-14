@@ -71,8 +71,6 @@ int main() {
 
       Joueur * joueur_actuel;
       while(sac_de_lettres.sac.size() > 0) {
-        printf("%d", tour % 2);
-        std::cout << "Le joueur est de type : " << std::endl;
         joueur_actuel = joueurs[tour % 2];
         joueur_actuel->piocher(sac_de_lettres);
         bool coup_joue;
