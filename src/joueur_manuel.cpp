@@ -66,6 +66,7 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
     Position position_actuelle = position;
     bool trouve = false;
     bool fini = false;
+    bool passe_par_spot_valide = false;
     int lettres_posees = 0;
 
     std::queue<char> lettres_à_poser = {};
@@ -111,6 +112,10 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
         } else {
           printf("Le mot que vous voulez écrire est déjà présent.\n");
         }
+        if(!passe_par_spot_valide) {
+          printf("Vous devez placer un mot qui s'ajoute aux mots existants.\n");
+          trouve = false;
+        }
         fini = true;
       } else {
         // On saute le plus dans le gaddag
@@ -133,6 +138,8 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
             prochain_noeud = gaddag.recherche_char(lettre, noeud_actuel);
             if(prochain_noeud) {
               if(board.position_correcte(gaddag, position_actuelle, lettre, !sens)) {
+                if(positionDansVector(spots_valides, position_actuelle))
+                  passe_par_spot_valide = true;
                 lettres_à_poser.push(lettre);
                 copie_chevalet.erase(copie_chevalet.begin() + lettreDansChevalet);
                 sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
