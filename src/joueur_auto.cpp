@@ -13,6 +13,16 @@ bool JoueurAuto::jouer(Board &board, Gaddag gaddag)
     return true;
 }
 
+Etat JoueurAuto::coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte portion_ou_piocher)
+{
+  Etat meilleur_etat;
+  int index = rand() % etats_finaux.size/portion_ou_piocher;
+  for (int i = -1; i < index; i++)
+  {
+    meilleur_etat = etats_finaux.retirer();
+  }
+  return meilleur_etat;
+}
 Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 {
     std::vector<Position> spots_valides = board.list_Spots();
@@ -72,7 +82,10 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
                 {
                   pile_etat.push_back(nouvel_etat);
                   if(nouvel_etat.est_terminal())
+                  {
+                    nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult;
                     etats_finaux.insert(nouvel_etat);
+                  }
                 }
               }
             }
@@ -87,7 +100,10 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
               {
                 pile_etat.push_back(nouvel_etat);
                 if(nouvel_etat.est_terminal())
+                {
+                  nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult;
                   etats_finaux.insert(nouvel_etat);
+                }
               }
             }
           }
@@ -101,7 +117,10 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
   meilleur_etat = etats_finaux.retirer();
   printf("Ce coup est le meilleur et va rapporter %d points.\n", meilleur_etat.points);
 
-  chevalet = meilleur_etat.lettres_restantes;
-  
+  if(type_difficulte == difficile)
+    chevalet = meilleur_etat.lettres_restantes;
+  else
+    meilleur_etat = coup_avec_difficulter(etats_finaux, type_difficulte);
+
   return meilleur_etat;
 }
