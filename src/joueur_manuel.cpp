@@ -5,10 +5,10 @@ int charInLettreVector(std::vector<Lettre> vec, char lettre) {
     bool trouve = false;
     int i = 0;
     while(i < vec.size() && !trouve) {
-        if(vec[i].caractere == lettre) trouve = true;
-        i++;
+      if(vec[i].caractere == lettre) trouve = true;
+      i++;
     }
-    if(trouve) return i;
+    if(trouve) return i-1;
     return -1;
 }
 
