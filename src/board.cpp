@@ -119,10 +119,12 @@ std::ostream& operator<<(std::ostream& out, const Board& b) {
   static const char* reset = "\033[1;0m" ;
 
   //top frame line
-  for(int i = 0; i < 67; ++i) {
-    out << "#" ;
+  out << "###";
+  for(int i = 0; i < 15; ++i) {
+    printf("# %d", i);
+    if(i < 10) printf(" ");
   }
-  out << std::endl ;
+  out << "####" << std::endl;
 
   //rows top symbols
   for(unsigned char i = 0; i < 15; ++i) {
@@ -176,8 +178,10 @@ std::ostream& operator<<(std::ostream& out, const Board& b) {
         }
       }
     }
-    //right frame and left frame of next line
-    out << "  #" << std::endl << "#  " ;
+    if(i < 10)
+      printf("  #\n%d  ",i);
+    else
+      printf("  #\n%d ",i);
     //columns second line
     for(unsigned char j = 0; j < 15; ++j) {
       //type of the left vertical edge
