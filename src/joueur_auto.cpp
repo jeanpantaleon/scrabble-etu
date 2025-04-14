@@ -99,6 +99,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
   Etat meilleur_etat;
   
   meilleur_etat = etats_finaux.retirer();
+  printf("Ce coup est le meilleur et va rapporter %d points.\n", meilleur_etat.points);
 
   chevalet = meilleur_etat.lettres_restantes;
   
