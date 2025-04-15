@@ -139,7 +139,8 @@ bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
           if(lettreDansChevalet > -1) {
             prochain_noeud = gaddag.recherche_char(lettre, noeud_actuel);
             if(prochain_noeud) {
-              if(board.position_correcte(gaddag, position_actuelle, lettre, !sens)) {
+              int position_correcte = board.position_correcte(gaddag, position_actuelle, lettre, !sens, p);
+              if(position_correcte > 0) {
                 if(positionDansVector(spots_valides, position_actuelle))
                   passe_par_spot_valide = true;
                 lettres_à_poser.push(lettre);
