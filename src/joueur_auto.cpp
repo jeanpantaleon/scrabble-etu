@@ -24,7 +24,11 @@ Etat JoueurAuto::coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte po
 }
 Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 {
-    std::vector<Position> spots_valides = board.list_Spots();
+    
+    //std::vector<Position> spots_valides = board.list_Spots();
+    std::vector<Position> spots_valides = {
+      {Position(6,11)}
+    };
     TasBin<Etat> etats_finaux = {};
     etats_finaux.insert(Etat());
 
@@ -115,6 +119,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
   
   meilleur_etat = etats_finaux.retirer();
   printf("Ce coup est le meilleur et va rapporter %d points.\n", meilleur_etat.points);
+  printf("Ce coup a un multiplicateur de %d\n",meilleur_etat.mult);
 
   if(type_difficulte == difficile)
     chevalet = meilleur_etat.lettres_restantes;
