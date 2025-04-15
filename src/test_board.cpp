@@ -54,15 +54,19 @@ int main() {
   SacDeLettres sac_de_lettres = SacDeLettres();
 
   printf("Création du joueur.\n");
-  JoueurAuto joueurAuto = JoueurAuto();
-  JoueurAuto joueurAuto2 = JoueurAuto();
+  JoueurAuto joueurAuto = JoueurAuto(7, facile);
+  JoueurAuto joueurAuto2 = JoueurAuto(7, facile);
+  JoueurAuto joueurAuto3 = JoueurAuto(7, moyen);
+  JoueurAuto joueurAuto4 = JoueurAuto(7, difficile);
 
   printf("Joueur manuel\n");
   JoueurManuel joueurManuel = JoueurManuel();
 
-  Joueur * joueurs [2];
-  joueurs[0] = &joueurAuto;
-  joueurs[1] = &joueurManuel;
+  std::vector<Joueur *> joueurs;
+  joueurs.push_back(&joueurAuto);
+  joueurs.push_back(&joueurAuto2);
+  joueurs.push_back(&joueurAuto3);
+  joueurs.push_back(&joueurAuto4);
 
   std::string entree;
   do {
@@ -72,7 +76,7 @@ int main() {
 
       Joueur * joueur_actuel;
       while(sac_de_lettres.sac.size() > 0) {
-        joueur_actuel = joueurs[tour % 2];
+        joueur_actuel = joueurs[tour % joueurs.size()];
         joueur_actuel->piocher(sac_de_lettres);
         bool coup_joue;
         do { 
@@ -90,7 +94,7 @@ int main() {
     } else if(entree == "show" || entree == "sh") {
       board.afficher();
     }
-  } while(sac_de_lettres.sac.size() > 0 && (entree != "stop"));
+  } while(sac_de_lettres.sac.size() > 0 && (entree != "stop") && toutLeMondePeuxJouer(joueurs));
 
   return 0;
 }
