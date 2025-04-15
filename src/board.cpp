@@ -306,32 +306,37 @@ void Board::afficher() const {
  * @param lettre La lettre qu'on veut poser à vérifier
  * @param sens Sur quel sens on va vérifier
  * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
+ * @return un entier : -1 si la lettre ne forme pas de mot valide, 0 si c'est une lettre seule et x représentant le nombre de points
  */
 int Board::position_correcte(Gaddag gaddag, Position position, char lettre, orientation sens, Points p)
 {
 	Position position_actuelle = position;
 	Noeud* noeud_actuel = gaddag.racine;
   bool plus_passe = false;
-  bool trouve = false;
-  bool fini = false;
+  bool mot_valide_trouve = false;
+  bool verification_finie = false;
   
 	Noeud* prochain_noeud;
 
-  int compte = 0;
+  int lettre_verifiee = 0;
   int points = 0;
 
   char lettre_actuelle = lettre;
+  int multiplacteur_de_mot = (*this)(position.y, position.x).bonus.word_factor;
+  int multiplicateur_de_lettre = (*this)(position.y, position.x).bonus.letter_factor;
 
-  while(!fini) {
+  while(!verification_finie) {
     if(lettre_actuelle == 0)
     {
       if(plus_passe) {
-        if(noeud_actuel->terminal || compte == 1){
-          trouve = true;
-          if(compte == 1)
+        if(noeud_actuel->terminal || lettre_verifiee == 1){
+          mot_valide_trouve = true;
+
+          // Si on ajoute une seule lettre, elle ne forme pas de mot et serait considéré comme faux
+          if(lettre_verifiee == 1)
             points = 0;
         }
-        fini = true;
+        verification_finie = true;
       } else {
         prochain_noeud = gaddag.recherche_char('+', noeud_actuel);
         if(prochain_noeud)
@@ -341,7 +346,7 @@ int Board::position_correcte(Gaddag gaddag, Position position, char lettre, orie
           plus_passe = true;
           sens == vertical ? position_actuelle.y++ : position_actuelle.x++;
         } else {
-          fini = true;
+          verification_finie = true;
         }
       }
     } else {
@@ -353,18 +358,21 @@ int Board::position_correcte(Gaddag gaddag, Position position, char lettre, orie
           } else {
             sens == vertical ? position_actuelle.y-- : position_actuelle.x--;
           }
-          compte++;
+          lettre_verifiee++;
           points += p.charToLettre(lettre_actuelle).points;
           noeud_actuel = prochain_noeud;
         } else {
-          fini = true;
+          verification_finie = true;
         }
     }
 
     lettre_actuelle = (*this)(position_actuelle.y, position_actuelle.x).letter;
   }
-  return (trouve ? points : -1);
-	/**
-	 * Reprends la grande boucle avec juste l'étape de "rajouter les états selon les lettres à jouer" en moins
-	 */
+
+  if(multiplicateur_de_lettre > 0 && points != 0)
+    points += (multiplicateur_de_lettre-1) * p.charToLettre(lettre).points;
+  if(multiplacteur_de_mot > 0 && points != 0)
+    points *= multiplacteur_de_mot;
+
+  return (mot_valide_trouve ? points : -1);
 }
