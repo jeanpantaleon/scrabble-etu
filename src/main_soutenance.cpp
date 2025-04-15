@@ -82,7 +82,7 @@ int main() {
     ss ;
     ss << "CAIEU......HIEZ..N........A.....N....BEAGLE...BOF.......O.....MARGOTERAI....JE....O...R.....E.C..U..........PUNTS...........M..E........V..U..L........I..L..L.FERAS..E....AETITES...TRENDYS........S............................";
     board.load(ss) ;
-    board.afficher();
+    //board.afficher();
 
   return 0;
 }
