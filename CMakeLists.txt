@@ -27,12 +27,13 @@ set(test_sources
   src/joueur_manuel.hpp
   src/joueur_manuel.cpp
   src/points.hpp
-  src/TasBin.tpp
+  src/tas_binaire.tpp
 )
 
 # Applications
 add_executable(test_board ${test_sources} src/test_board.cpp)
 add_executable(main_soutenance ${test_sources} src/main_soutenance.cpp)
+add_executable(main ${test_sources} src/main.cpp)
 add_executable(test_board2 ${test_sources} src/test_board2.cpp)
 
 add_custom_target(run COMMAND ./test_board DEPENDS test_board)
