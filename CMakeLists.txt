@@ -31,9 +31,6 @@ set(test_sources
 )
 
 # Applications
-add_executable(test_board ${test_sources} src/test_board.cpp)
-add_executable(main_soutenance ${test_sources} src/main_soutenance.cpp)
 add_executable(main ${test_sources} src/main.cpp)
-add_executable(test_board2 ${test_sources} src/test_board2.cpp)
 
 add_custom_target(run COMMAND ./test_board DEPENDS test_board)
