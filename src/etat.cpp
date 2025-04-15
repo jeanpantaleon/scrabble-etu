@@ -93,7 +93,7 @@ void Etat::afficher_coup()
     printf(" et vaut %d points\n", points);
 }
 
-bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mult)
+bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mutliplicateur_lettre)
 {
     Points p;
     lettres_jouees.push_back(lettre.caractere);
@@ -104,7 +104,7 @@ bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mult)
         case_jouee = spot_initial;
     }
     else
-        points += (lettre.points * mult);
+        points += (lettre.points * mutliplicateur_lettre);
     return avance();
 }
 
