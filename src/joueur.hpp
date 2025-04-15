@@ -8,7 +8,7 @@
 #include "board.hpp"
 #include "gaddag.hpp"
 #include "etat.hpp"
-#include "TasBin.tpp"
+#include "tas_binaire.tpp"
 
 class Joueur {
 private:

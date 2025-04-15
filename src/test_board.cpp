@@ -6,7 +6,7 @@
 #include "points.hpp"
 #include "joueur_auto.hpp"
 #include "joueur_manuel.hpp"
-#include "TasBin.tpp"
+#include "tas_binaire.tpp"
 
 #include <iostream>
 #include <sstream>

@@ -18,7 +18,7 @@ bool JoueurAuto::jouer(Board &board, Gaddag gaddag)
     return true;
 }
 
-Etat JoueurAuto::coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte portion_ou_piocher)
+Etat JoueurAuto::coup_avec_difficulter(TasBinaire<Etat> &etats_finaux, difficulte portion_ou_piocher)
 {
   Etat meilleur_etat;
   int index = rand() % int(etats_finaux.size/portion_ou_piocher);
@@ -35,7 +35,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
     /* std::vector<Position> spots_valides = {
       {Position(9,10)}
     }; */
-    TasBin<Etat> etats_finaux = {};
+    TasBinaire<Etat> etats_finaux = {};
     etats_finaux.insert(Etat());
 
     for (Position spot_valide : spots_valides) {

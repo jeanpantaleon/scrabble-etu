@@ -4,7 +4,7 @@
 #include <vector>
 
 template <class E>
-struct TasBin
+struct TasBinaire
 {
     std::vector<E> tab;
 
@@ -16,7 +16,7 @@ struct TasBin
 };
 
 template<class E>
-int TasBin<E>::getEnfantMin(int index)
+int TasBinaire<E>::getEnfantMin(int index)
 {
     if(2*index+1 < tab.size() && tab[2*index+1] > tab[2*index+1])
     {
@@ -26,13 +26,13 @@ int TasBin<E>::getEnfantMin(int index)
 }
 
 template<class E>
-int TasBin<E>::getParent(int index)
+int TasBinaire<E>::getParent(int index)
 {
     return (index-1)/2;
 }
 
 template<class E>
-void TasBin<E>::insert(E element)
+void TasBinaire<E>::insert(E element)
 {
     int index = tab.size();
     int parent = getParent(index);
@@ -47,7 +47,7 @@ void TasBin<E>::insert(E element)
 }
 
 template <class E>
-E TasBin<E>::retirer()
+E TasBinaire<E>::retirer()
 {
     E res = tab.front();
     tab.erase(tab.begin(), tab.begin() + 1);

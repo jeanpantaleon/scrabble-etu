@@ -8,7 +8,6 @@
 #include "board.hpp"
 #include "gaddag.hpp"
 #include "etat.hpp"
-#include "TasBin.tpp"
 #include "difficulte.hpp"
 
 #include "joueur.hpp"
@@ -22,7 +21,7 @@ public:
     int tourSauter = 0;
     difficulte type_difficulte;
     Etat trouver_meilleur_coup(Board &board, Gaddag gaddag);
-    Etat coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte portion_ou_piocher);
+    Etat coup_avec_difficulter(TasBinaire<Etat> &etats_finaux, difficulte portion_ou_piocher);
 };
 
 #endif
