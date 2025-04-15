@@ -18,6 +18,10 @@ int main() {
   Board board ;
   Points p;
 
+  /**
+   * Changer ici pour rack et board
+   */
+
   std::stringstream ss ;
   ss << "CAIEU......H.....N........A.....N....BEAGLE...BOF.......O.....MARGOTERAI....JE....O...R.....E.C..U..........PUNTS...........M..E........V..U..L........I..L..L........E.....E........TRENDYS........S............................";
   board.load(ss) ;
@@ -57,10 +61,18 @@ int main() {
 
   board.afficher();
 
+  joueurAuto.piocher(sac_de_lettres);
+
+  std::stringstream s_rack;
+  for (Lettre c : joueurAuto.chevalet) {
+    s_rack << c.caractere;
+  }
+
     std::ofstream sortie("sortie.txt");
     if (sortie.is_open()) {
         sortie << "État final du plateau :\n";
         board.save(sortie);
+        sortie << s_rack.str();
         sortie.close();
         std::cout << "État final du plateau écrit dans sortie.txt\n";
     } else {
