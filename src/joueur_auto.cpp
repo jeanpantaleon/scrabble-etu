@@ -92,7 +92,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
                   {
                     nouvel_etat.points_transversaux += position_correcte;
                     pile_etat.push_back(nouvel_etat);
-                    if(nouvel_etat.est_terminal())
+                    if(nouvel_etat.est_terminal(board))
                     {
                       nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult + nouvel_etat.points_transversaux;
                       etats_finaux.insert(nouvel_etat);
@@ -112,7 +112,7 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
                 {
                   nouvel_etat.points_transversaux += position_correcte;
                   pile_etat.push_back(nouvel_etat);
-                  if(nouvel_etat.est_terminal())
+                  if(nouvel_etat.est_terminal(board))
                   {
                     nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult + nouvel_etat.points_transversaux;
                     etats_finaux.insert(nouvel_etat);
