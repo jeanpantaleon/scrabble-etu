@@ -4,7 +4,7 @@ Jean Pantaleon et Léo Morin
 
 > Comment lancer le programme ?
 
-`make && make run`
+`make && make run` ou `./run.sh`
 
 ## Les fonctionnalités disponibles
 
