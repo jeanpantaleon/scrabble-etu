@@ -89,7 +89,6 @@ void Etat::afficher_coup()
     {
       std::cout << lettres_jouees[j];
     }
-
     printf(" et vaut %d points\n", points);
 }
 
