@@ -28,7 +28,7 @@ struct Etat
     bool est_terminal() const;
     void appliquer_etat(Board &board);
     void afficher_coup();
-    bool update(Lettre lettre, Noeud * position_gaddag, int mult = 1);
+    bool update(Lettre lettre, Noeud * position_gaddag, int multiplicateur_lettre = 1, int multiplicateur_mot = 1);
     Etat create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &b) const;
     Etat create_nouvel_etat(const Gaddag &gaddag, const Board &b) const;
     operator bool();

@@ -93,7 +93,7 @@ void Etat::afficher_coup()
     printf(" et vaut %d points\n", points);
 }
 
-bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mutliplicateur_lettre)
+bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mutliplicateur_lettre, int multiplicateur_mot)
 {
     Points p;
     lettres_jouees.push_back(lettre.caractere);
@@ -103,8 +103,12 @@ bool Etat::update(Lettre lettre, Noeud * position_gaddag, int mutliplicateur_let
         invert = true;
         case_jouee = spot_initial;
     }
-    else
+    else {
         points += (lettre.points * mutliplicateur_lettre);
+        if(multiplicateur_mot > 0) {
+            mult *= multiplicateur_mot;
+        }   
+    }
     return avance();
 }
 
@@ -119,18 +123,16 @@ Etat Etat::create_nouvel_etat(Lettre lettre, const Gaddag &gaddag, const Board &
         nouvel_etat = *this;
         if(sp.letter != 0)
         {
-            if(!nouvel_etat.update(lettre, noeud_tmp_gaddag, 1))
+            if(!nouvel_etat.update(lettre, noeud_tmp_gaddag, 1, 1))
                 return Etat();
         }
         else
         {
-            if(!nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor))
+            if(!nouvel_etat.update(lettre, noeud_tmp_gaddag, sp.bonus.letter_factor, sp.bonus.word_factor))
                 return Etat();
         }
-            
-        nouvel_etat.mult += sp.bonus.word_factor;
     }
-    return nouvel_etat;
+    return nouvel_etat; 
 }
 
 Etat Etat::create_nouvel_etat(const Gaddag &gaddag, const Board &b) const
