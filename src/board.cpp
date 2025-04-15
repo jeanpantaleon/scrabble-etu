@@ -257,6 +257,13 @@ std::ostream& operator<<(std::ostream& out, const Board& b) {
 std::vector<Position> Board::list_Spots() const
 {
   std::vector<Position> spots_valides;
+
+  if((*this)(7,7).letter == 0)
+  {
+    spots_valides.push_back(Position(7,7));
+    return spots_valides;
+  }
+
   
   for (int y = 0; y < 15; y++)
   {
@@ -283,8 +290,6 @@ std::vector<Position> Board::list_Spots() const
       }
     }
   }
-  if(spots_valides.size() == 0)
-    spots_valides.push_back(Position(7,7));
   return spots_valides;
 }
 

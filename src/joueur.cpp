@@ -129,3 +129,15 @@ void jouerManuel(Gaddag gaddag, Board board) {
 
   }
 }
+
+bool toutLeMondePeuxJouer(std::vector<Joueur *> tabJoueur)
+{
+  for (size_t i = 0; i < tabJoueur.size(); i++)
+  {
+    if(!tabJoueur[i]->peuxJouer)
+    {
+      return false;
+    }
+  }
+  return true;
+}

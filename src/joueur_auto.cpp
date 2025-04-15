@@ -9,14 +9,20 @@ bool JoueurAuto::jouer(Board &board, Gaddag gaddag)
     printf("Recherche du coup...");
     Etat meilleur_etat = trouver_meilleur_coup(board, gaddag);
     meilleur_etat.appliquer_etat(board);
+    if(meilleur_etat == 0)
+      tourSauter++;
+    else
+      tourSauter = 0;
+    if(meilleur_etat == 3)
+      peuxJouer = false;
     return true;
 }
 
 Etat JoueurAuto::coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte portion_ou_piocher)
 {
   Etat meilleur_etat;
-  int index = rand() % etats_finaux.size/portion_ou_piocher;
-  for (int i = -1; i < index; i++)
+  int index = rand() % int(etats_finaux.size/portion_ou_piocher);
+  for (int i = 0; i <= index; i++)
   {
     meilleur_etat = etats_finaux.retirer();
   }
@@ -25,10 +31,10 @@ Etat JoueurAuto::coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte po
 Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 {
     
-    //std::vector<Position> spots_valides = board.list_Spots();
-    std::vector<Position> spots_valides = {
-      {Position(6,11)}
-    };
+    std::vector<Position> spots_valides = board.list_Spots();
+    // std::vector<Position> spots_valides = {
+    //   {Position(6,11)}
+    // };
     TasBin<Etat> etats_finaux = {};
     etats_finaux.insert(Etat());
 
@@ -116,15 +122,16 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
   }
 
   Etat meilleur_etat;
-  
-  meilleur_etat = etats_finaux.retirer();
+
+  if(type_difficulte == difficile)
+    meilleur_etat = etats_finaux.retirer();
+  else
+    meilleur_etat = coup_avec_difficulter(etats_finaux, type_difficulte);
+
   printf("Ce coup est le meilleur et va rapporter %d points.\n", meilleur_etat.points);
   printf("Ce coup a un multiplicateur de %d\n",meilleur_etat.mult);
 
-  if(type_difficulte == difficile)
-    chevalet = meilleur_etat.lettres_restantes;
-  else
-    meilleur_etat = coup_avec_difficulter(etats_finaux, type_difficulte);
+  chevalet = meilleur_etat.lettres_restantes;
 
   return meilleur_etat;
 }

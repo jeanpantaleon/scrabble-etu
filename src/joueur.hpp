@@ -16,6 +16,7 @@ private:
 public:
     std::vector<Lettre> chevalet;
     int taille_chevalet;
+    bool peuxJouer = true;
 
     Joueur();
     Joueur(int taille_chevalet);
@@ -25,5 +26,7 @@ public:
 
     void afficherChevalet() const ;
 };
+
+bool toutLeMondePeuxJouer(std::vector<Joueur *> tabJoueur);
 
 #endif
