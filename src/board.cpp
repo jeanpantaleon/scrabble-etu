@@ -313,6 +313,7 @@ int Board::position_correcte(Gaddag gaddag, Position position, char lettre, orie
 	Noeud* prochain_noeud;
 
   int compte = 0;
+  int points = 0;
 
   char lettre_actuelle = lettre;
 

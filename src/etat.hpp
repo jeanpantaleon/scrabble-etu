@@ -18,6 +18,7 @@ struct Etat
     orientation sens;
     bool invert;
     int points;
+    int points_transversaux;
     int mult;
 
 

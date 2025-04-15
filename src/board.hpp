@@ -4,6 +4,7 @@
 #include "position.hpp"
 #include "noeud.hpp"
 #include "gaddag.hpp"
+#include "points.hpp"
 #include <vector>
 
 #include <iostream>
@@ -27,7 +28,7 @@ struct Board {
 
   std::vector<Position> list_Spots() const;
   void afficher() const;
-  bool position_correcte(Gaddag gaddag, Position position, char lettre, orientation sens);
+  int position_correcte(Gaddag gaddag, Position position, char lettre, orientation sens, Points p);
 } ;
 
 //board display on the console
