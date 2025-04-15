@@ -26,7 +26,7 @@ struct Etat
     Etat(orientation sens);
 
     bool avance();
-    bool est_terminal() const;
+    bool est_terminal(Board board) const;
     void appliquer_etat(Board &board);
     void afficher_coup();
     bool update(Lettre lettre, Noeud * position_gaddag, int multiplicateur_lettre = 1, int multiplicateur_mot = 1);

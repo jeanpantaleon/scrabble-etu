@@ -49,9 +49,26 @@ bool Etat::avance()
     return true;
 }
 
-bool Etat::est_terminal() const
+bool Etat::est_terminal(Board board) const
 {
-    return noeud_courant->terminal;
+    if(!noeud_courant->terminal)
+        return false;
+    
+    Position position = case_jouee;
+    if(sens == vertical) {
+        if(invert)
+            position.y++;
+        else
+            position.y--;
+    } else {
+        if(invert)
+            position.x++;
+        else
+            position.x--;
+    }
+    if(position.x >= 0 && position.x < 15)
+        return board(position.y, position.x).letter == 0;
+    return false;
 }
 
 /**
