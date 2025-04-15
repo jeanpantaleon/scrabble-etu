@@ -24,11 +24,11 @@ Etat JoueurAuto::coup_avec_difficulter(TasBin<Etat> &etats_finaux, difficulte po
 }
 Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
 {
-    
-    //std::vector<Position> spots_valides = board.list_Spots();
-    std::vector<Position> spots_valides = {
-      {Position(6,11)}
-    };
+    Points p;
+    std::vector<Position> spots_valides = board.list_Spots();
+    /* std::vector<Position> spots_valides = {
+      {Position(9,10)}
+    }; */
     TasBin<Etat> etats_finaux = {};
     etats_finaux.insert(Etat());
 
@@ -81,12 +81,14 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
                 if(nouvel_etat)
                 {
                   nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-                  if(board.position_correcte(gaddag, etat_courant.case_jouee, c, !etat_courant.sens))
+                  int position_correcte = board.position_correcte(gaddag, etat_courant.case_jouee, c, !etat_courant.sens, p);
+                  if(position_correcte > -1)
                   {
+                    nouvel_etat.points_transversaux += position_correcte;
                     pile_etat.push_back(nouvel_etat);
                     if(nouvel_etat.est_terminal())
                     {
-                      nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult;
+                      nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult + nouvel_etat.points_transversaux;
                       etats_finaux.insert(nouvel_etat);
                     }
                   }
@@ -99,12 +101,14 @@ Etat JoueurAuto::trouver_meilleur_coup(Board &board, Gaddag gaddag)
               if(nouvel_etat)
               {
                 nouvel_etat.lettres_restantes.erase(nouvel_etat.lettres_restantes.begin()+i);
-                if(board.position_correcte(gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens))
+                int position_correcte = board.position_correcte(gaddag, etat_courant.case_jouee, etat_courant.lettres_restantes[i].caractere, !etat_courant.sens, p);
+                if(position_correcte > -1)
                 {
+                  nouvel_etat.points_transversaux += position_correcte;
                   pile_etat.push_back(nouvel_etat);
                   if(nouvel_etat.est_terminal())
                   {
-                    nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult;
+                    nouvel_etat.points = nouvel_etat.points * nouvel_etat.mult + nouvel_etat.points_transversaux;
                     etats_finaux.insert(nouvel_etat);
                   }
                 }

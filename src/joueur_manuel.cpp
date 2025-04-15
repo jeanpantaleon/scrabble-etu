@@ -25,6 +25,8 @@ bool positionDansVector(std::vector<Position> vec, Position pos) {
 
 bool JoueurManuel::jouer(Board &board, Gaddag gaddag) {
 
+  Points p;
+
   std::vector<Position> spots_valides = board.list_Spots();
 
   afficherChevalet();

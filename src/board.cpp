@@ -302,7 +302,7 @@ void Board::afficher() const {
  * @param sens Sur quel sens on va vérifier
  * @warning Le sens_vertical est censé être le sens perpendiculaire au sens dans lequel on rajoute le mot
  */
-bool Board::position_correcte(Gaddag gaddag, Position position, char lettre, orientation sens)
+int Board::position_correcte(Gaddag gaddag, Position position, char lettre, orientation sens, Points p)
 {
 	Position position_actuelle = position;
 	Noeud* noeud_actuel = gaddag.racine;
@@ -322,6 +322,8 @@ bool Board::position_correcte(Gaddag gaddag, Position position, char lettre, ori
       if(plus_passe) {
         if(noeud_actuel->terminal || compte == 1){
           trouve = true;
+          if(compte == 1)
+            points = 0;
         }
         fini = true;
       } else {
@@ -346,6 +348,7 @@ bool Board::position_correcte(Gaddag gaddag, Position position, char lettre, ori
             sens == vertical ? position_actuelle.y-- : position_actuelle.x--;
           }
           compte++;
+          points += p.charToLettre(lettre_actuelle).points;
           noeud_actuel = prochain_noeud;
         } else {
           fini = true;
@@ -354,7 +357,7 @@ bool Board::position_correcte(Gaddag gaddag, Position position, char lettre, ori
 
     lettre_actuelle = (*this)(position_actuelle.y, position_actuelle.x).letter;
   }
-  return trouve;
+  return (trouve ? points : -1);
 	/**
 	 * Reprends la grande boucle avec juste l'étape de "rajouter les états selon les lettres à jouer" en moins
 	 */

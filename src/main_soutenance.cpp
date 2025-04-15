@@ -23,11 +23,11 @@ int main() {
    */
 
   std::stringstream ss ;
-  ss << "CAIEU......HIEZ..N........A.....N....BEAGLE...BOF.......O.....MARGOTERAI....JE....O...R.....E.C..U..........PUNTS...........M..E........V..U..L........I..L..L........E.....E........TRENDYS........S............................";
+  ss << "CAIEU......HIEZ..N........A.....N....BEAGLE...BOF.......O.....MARGOTERAI....JE....O...R.....E.C..U..........PUNTS...........M..E........V..U..L........I..L..L........E....AETITES...TRENDYS........S............................";
   board.load(ss) ;
   board.afficher();
 
-  std::string rack = "AQESTTIE";
+  std::string rack = "QERFSAAE";
 
   printf("Chargement de tous les spots valables pour être étudiés\n");
 
@@ -80,7 +80,7 @@ int main() {
     }
 
     ss ;
-    ss << "CAIEU......HIEZ..N........A.....N....BEAGLE...BOF.......O.....MARGOTERAI....JE....O...R.....E.C..U..........PUNTS...........M..E........V..U..L........I..L..L........E....AETITES...TRENDYS........S............................";
+    ss << "CAIEU......HIEZ..N........A.....N....BEAGLE...BOF.......O.....MARGOTERAI....JE....O...R.....E.C..U..........PUNTS...........M..E........V..U..L........I..L..L.FERAS..E....AETITES...TRENDYS........S............................";
     board.load(ss) ;
     board.afficher();
 
