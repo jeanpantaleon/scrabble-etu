@@ -1,2 +1,3 @@
-make
-./test_board
+make main
+clear
+make run
