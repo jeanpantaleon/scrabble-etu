@@ -10,3 +10,4 @@ Jean Pantaleon et Léo Morin
 
 - Recherche du coup le rapportant le plus de points
 - Jouer face aux robots
+- Démonstration d'une partie de robot
