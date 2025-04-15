@@ -1,0 +1,12 @@
+Jean Pantaleon et Léo Morin
+***
+# Projet scrabble
+
+> Comment lancer le programme ?
+
+`make && make run`
+
+## Les fonctionnalités disponibles
+
+- Recherche du coup le rapportant le plus de points
+- Jouer face aux robots
