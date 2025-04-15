@@ -33,4 +33,4 @@ set(test_sources
 # Applications
 add_executable(main ${test_sources} src/main.cpp)
 
-add_custom_target(run COMMAND ./test_board DEPENDS test_board)
+add_custom_target(run COMMAND ./main DEPENDS main)
