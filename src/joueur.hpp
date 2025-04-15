@@ -21,7 +21,7 @@ public:
     Joueur(int taille_chevalet);
     ~Joueur();
     void piocher(SacDeLettres& sac);
-    virtual bool jouer(Board &board, Gaddag gaddag);
+    virtual bool jouer(Board &board, Gaddag gaddag) = 0;
 
     void afficherChevalet() const ;
 };

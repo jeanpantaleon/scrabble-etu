@@ -23,10 +23,6 @@ void Joueur::piocher(SacDeLettres& sac)
     }
 }
 
-bool Joueur::jouer(Board &board, Gaddag gaddag)
-{
-}
-
 void Joueur::afficherChevalet() const {
   printf("Le joueur a les lettres :");
   for(Lettre lettre : chevalet) {
